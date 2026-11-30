@@ -25,7 +25,7 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0f172a] text-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out shrink-0">
         {{-- Brand Logo --}}
         <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-800">
-            <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-md">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#06B6D4] flex items-center justify-center text-white shadow-md shadow-[#06B6D4]/20">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 3h6v3H9V3z" fill="currentColor"/>
                     <path d="M6 6h12v4H6V6z" fill="currentColor" fill-opacity="0.9"/>
@@ -40,26 +40,30 @@
         </div>
 
         {{-- Navigation --}}
+        @php
+            $navActive = 'bg-gradient-to-r from-[#2563EB]/25 to-[#06B6D4]/15 text-white border-l-2 border-[#06B6D4] shadow-sm';
+            $navIdle = 'hover:bg-gradient-to-r hover:from-[#2563EB]/15 hover:to-[#06B6D4]/10 hover:text-white border-l-2 border-transparent';
+        @endphp
         <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto text-sm font-medium">
             <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('*.dashboard', 'dashboard') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                <svg class="w-5 h-5 {{ request()->routeIs('*.dashboard', 'dashboard') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('*.dashboard', 'dashboard') ? $navActive : $navIdle }}">
+                <svg class="w-5 h-5 {{ request()->routeIs('*.dashboard', 'dashboard') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
                 <span>Dashboard</span>
             </a>
 
             <a href="{{ route('shipments.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('shipments.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                <svg class="w-5 h-5 {{ request()->routeIs('shipments.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('shipments.*') ? $navActive : $navIdle }}">
+                <svg class="w-5 h-5 {{ request()->routeIs('shipments.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <span>Shipments</span>
             </a>
 
             <a href="{{ route('tracking.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('tracking.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                <svg class="w-5 h-5 {{ request()->routeIs('tracking.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('tracking.*') ? $navActive : $navIdle }}">
+                <svg class="w-5 h-5 {{ request()->routeIs('tracking.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -67,16 +71,16 @@
             </a>
 
             <a href="{{ route('exceptions.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('exceptions.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                <svg class="w-5 h-5 {{ request()->routeIs('exceptions.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('exceptions.*') ? $navActive : $navIdle }}">
+                <svg class="w-5 h-5 {{ request()->routeIs('exceptions.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
                 <span>Exceptions</span>
             </a>
 
             <a href="{{ route('reports.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('reports.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                <svg class="w-5 h-5 {{ request()->routeIs('reports.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('reports.*') ? $navActive : $navIdle }}">
+                <svg class="w-5 h-5 {{ request()->routeIs('reports.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
                 <span>Reports</span>
@@ -88,32 +92,32 @@
                 </div>
 
                 <a href="{{ route('admin.carriers.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.carriers.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('admin.carriers.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('admin.carriers.*') ? $navActive : $navIdle }}">
+                    <svg class="w-5 h-5 {{ request()->routeIs('admin.carriers.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                     </svg>
                     <span>Carriers</span>
                 </a>
 
                 <a href="{{ route('admin.locations.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.locations.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('admin.locations.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('admin.locations.*') ? $navActive : $navIdle }}">
+                    <svg class="w-5 h-5 {{ request()->routeIs('admin.locations.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>Locations</span>
                 </a>
 
                 <a href="{{ route('admin.users.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.users.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('admin.users.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('admin.users.*') ? $navActive : $navIdle }}">
+                    <svg class="w-5 h-5 {{ request()->routeIs('admin.users.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <span>Users</span>
                 </a>
 
                 <a href="{{ route('admin.audit-logs.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.audit-logs.*') ? 'bg-[#1e293b] text-white' : 'hover:bg-slate-800/60 hover:text-white' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('admin.audit-logs.*') ? 'text-blue-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 {{ request()->routeIs('admin.audit-logs.*') ? $navActive : $navIdle }}">
+                    <svg class="w-5 h-5 {{ request()->routeIs('admin.audit-logs.*') ? 'text-[#06B6D4]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>Audit Logs</span>
@@ -201,7 +205,7 @@
                     </div>
                 </div>
 
-                {{-- User Profile + Role Badge --}}
+                {{-- User Profile Dropdown --}}
                 @php
                     $user = auth()->user();
                     $initials = collect(explode(' ', $user->name))->map(fn ($w) => strtoupper(substr($w, 0, 1)))->take(2)->implode('');
@@ -210,16 +214,66 @@
                         'operator' => 'bg-blue-100 text-blue-700',
                         'customer' => 'bg-emerald-100 text-emerald-700',
                     ];
+                    $settingsRoute = $user->isAdmin() ? route('admin.users.index') : route('notifications.index');
                 @endphp
-                <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-                    <div class="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
-                        {{ $initials }}
-                    </div>
-                    <div class="hidden sm:block leading-tight">
-                        <p class="text-sm font-semibold text-slate-800">{{ $user->name }}</p>
-                        <span class="inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ $roleColors[$user->role] ?? 'bg-slate-100 text-slate-700' }}">
-                            {{ $user->role }}
-                        </span>
+                <div class="relative pl-2 border-l border-slate-200" id="profile-wrapper">
+                    <button type="button" onclick="toggleDropdown('profile-dropdown')"
+                            class="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/40">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
+                            {{ $initials }}
+                        </div>
+                        <div class="hidden sm:block leading-tight text-left">
+                            <p class="text-sm font-semibold text-slate-800">{{ $user->name }}</p>
+                            <span class="inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ $roleColors[$user->role] ?? 'bg-slate-100 text-slate-700' }}">
+                                {{ $user->role }}
+                            </span>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-400 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    {{-- Dark Modern Dropdown --}}
+                    <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-[#0F172A] border border-[#1E293B] shadow-2xl overflow-hidden z-50 text-slate-200">
+                        <div class="px-4 py-3.5 border-b border-[#1E293B] bg-[#0F172A]">
+                            <p class="text-sm font-semibold text-white truncate">{{ $user->name }}</p>
+                            <p class="text-xs text-slate-400 truncate mt-0.5">{{ $user->email }}</p>
+                            <span class="inline-flex items-center mt-2 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#06B6D4]/15 text-[#06B6D4] border border-[#06B6D4]/30">
+                                ROLE: {{ strtoupper($user->role) }}
+                            </span>
+                        </div>
+
+                        <div class="py-1.5">
+                            <a href="{{ $settingsRoute }}"
+                               class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1E293B] hover:text-white transition">
+                                <svg class="w-4 h-4 text-[#06B6D4]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Settings &amp; Organization</span>
+                            </a>
+
+                            <a href="{{ route('reports.index') }}"
+                               class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1E293B] hover:text-white transition">
+                                <svg class="w-4 h-4 text-[#06B6D4]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                <span>Export &amp; Reports</span>
+                            </a>
+                        </div>
+
+                        <div class="border-t border-[#1E293B] p-1.5">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit"
+                                        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#F87171] hover:bg-[#F87171]/10 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                    </svg>
+                                    <span>Sign Out</span>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -259,15 +313,28 @@
     }
 
     function toggleDropdown(id) {
-        document.getElementById(id).classList.toggle('hidden');
+        const target = document.getElementById(id);
+        ['notif-dropdown', 'profile-dropdown'].forEach((otherId) => {
+            if (otherId !== id) {
+                const el = document.getElementById(otherId);
+                if (el) el.classList.add('hidden');
+            }
+        });
+        if (target) target.classList.toggle('hidden');
     }
 
     document.addEventListener('click', function (e) {
-        const wrapper = document.getElementById('notif-wrapper');
-        const dropdown = document.getElementById('notif-dropdown');
-        if (wrapper && dropdown && !wrapper.contains(e.target)) {
-            dropdown.classList.add('hidden');
-        }
+        const pairs = [
+            { wrapper: 'notif-wrapper', dropdown: 'notif-dropdown' },
+            { wrapper: 'profile-wrapper', dropdown: 'profile-dropdown' },
+        ];
+        pairs.forEach(({ wrapper, dropdown }) => {
+            const w = document.getElementById(wrapper);
+            const d = document.getElementById(dropdown);
+            if (w && d && !w.contains(e.target)) {
+                d.classList.add('hidden');
+            }
+        });
     });
 </script>
 @stack('scripts')

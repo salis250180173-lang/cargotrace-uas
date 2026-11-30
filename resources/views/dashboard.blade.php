@@ -7,8 +7,8 @@
     {{-- Row 1: 5 Stat Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {{-- Total Shipments --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#2563EB] shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#2563EB]/15 to-[#06B6D4]/20 text-[#2563EB] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
@@ -20,8 +20,8 @@
         </div>
 
         {{-- In Transit --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#06B6D4] shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-cyan-100 text-[#06B6D4] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
                 </svg>
@@ -33,7 +33,7 @@
         </div>
 
         {{-- Delivered --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -46,7 +46,7 @@
         </div>
 
         {{-- Delayed --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -59,7 +59,7 @@
         </div>
 
         {{-- Open Exceptions --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -188,7 +188,7 @@
 
                 @if(auth()->user()->hasRole(['admin', 'operator']))
                     <a href="{{ route('shipments.create') }}"
-                       class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
+                       class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] hover:from-[#1D4ED8] hover:to-[#0891B2] text-white shadow-sm transition">
                         + New Shipment
                     </a>
                 @endif
