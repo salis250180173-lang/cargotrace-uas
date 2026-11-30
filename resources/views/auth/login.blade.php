@@ -5,58 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — CargoTrace</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes vessel-sail {
-            0%   { transform: translateX(-28px) translateY(0px); }
-            25%  { transform: translateX(40px) translateY(-2px); }
-            50%  { transform: translateX(110px) translateY(1px); }
-            75%  { transform: translateX(180px) translateY(-2px); }
-            100% { transform: translateX(260px) translateY(0px); }
-        }
-        @keyframes wave-shift {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-40px); }
-        }
-        @keyframes truck-drive {
-            0%   { transform: translateX(-20px); }
-            100% { transform: translateX(255px); }
-        }
-        @keyframes dash-flow {
-            to { stroke-dashoffset: -24; }
-        }
-        @keyframes pin-pulse {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50%      { transform: scale(1.45); opacity: 0.35; }
-        }
-        .anim-vessel { animation: vessel-sail 12s linear infinite; }
-        .anim-wave   { animation: wave-shift 3.5s linear infinite; }
-        .anim-truck  { animation: truck-drive 9s linear infinite; }
-        .anim-dash   { stroke-dasharray: 6 6; animation: dash-flow 1.4s linear infinite; }
-        .anim-pin    { transform-box: fill-box; transform-origin: center; animation: pin-pulse 2.2s ease-in-out infinite; }
-    </style>
 </head>
-<body class="min-h-screen bg-[#0B1E3D] flex items-center justify-center p-4 py-8 relative overflow-x-hidden">
+<body class="min-h-screen bg-[#07142B] flex items-center justify-center p-4 py-8 relative overflow-x-hidden">
 
-{{-- Subtle Global Map Grid & Curved Route Background --}}
-<div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <div class="absolute inset-0 opacity-20"
-         style="background-image: linear-gradient(to right, #1E3A8A 1px, transparent 1px), linear-gradient(to bottom, #1E3A8A 1px, transparent 1px); background-size: 56px 56px;">
-    </div>
-    <svg class="w-full h-full opacity-35" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        <path d="M-80 680 Q 380 420 760 560 T 1520 340" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="6 8"/>
-        <path d="M-60 260 Q 420 120 820 290 T 1500 180" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="5 7"/>
-        <path d="M120 860 Q 600 620 1080 740 T 1480 600" stroke="#1E3A8A" stroke-width="1.2"/>
-        <circle cx="320" cy="495" r="4" fill="#38BDF8" opacity="0.6"/>
-        <circle cx="760" cy="560" r="5" fill="#2563EB" opacity="0.7"/>
-        <circle cx="1120" cy="435" r="4" fill="#38BDF8" opacity="0.6"/>
-        <circle cx="460" cy="195" r="4" fill="#38BDF8" opacity="0.5"/>
-    </svg>
-</div>
+@include('partials.auth-scene')
 
 {{-- Top-Right Language Switcher --}}
 <div class="fixed top-4 right-4 z-50" id="lang-wrapper">
     <button type="button" onclick="document.getElementById('lang-dropdown').classList.toggle('hidden')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1E3A8A] bg-[#0F274D] hover:bg-[#1E3A8A]/60 text-xs font-semibold text-white shadow-md transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1E3A8A] bg-[#0B1E3D]/90 backdrop-blur hover:bg-[#1E3A8A]/70 text-xs font-semibold text-white shadow-md transition">
         <span id="current-lang-label">🌐 EN</span>
         <svg class="w-3.5 h-3.5 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -75,81 +32,36 @@
     </div>
 </div>
 
-<div class="w-full max-w-md space-y-5 relative z-10">
-    {{-- Brand Header --}}
+<div class="w-full max-w-md space-y-6 relative z-10">
+    {{-- Brand Header (Symmetric 64x64 Ship Logo) --}}
     <div class="text-center">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-lg shadow-[#2563EB]/30 border border-[#38BDF8]/30 mb-3">
-            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 3h6v3H9V3z" fill="currentColor"/>
-                <path d="M6 6h12v4H6V6z" fill="currentColor" fill-opacity="0.9"/>
-                <rect x="8" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                <rect x="11" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                <rect x="14" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                <path d="M3 10.5l9-2 9 2-2.2 5.8c-.4.9-1.3 1.4-2.3 1.2-1.2-.2-2.2-.8-3.5-.8s-2.3.6-3.5.8c-1 .2-1.9-.3-2.3-1.2L3 10.5z" fill="currentColor"/>
-                <path d="M2 19.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mx-auto text-white shadow-lg shadow-blue-600/30 border border-[#38BDF8]/30 mb-3">
+            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {{-- Funnel --}}
+                <rect x="28" y="10" width="8" height="6" rx="1.5" fill="currentColor"/>
+                {{-- Bridge / Cabin --}}
+                <rect x="18" y="16" width="28" height="10" rx="2" fill="currentColor" fill-opacity="0.92"/>
+                {{-- Symmetric Porthole Windows --}}
+                <rect x="22" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                <rect x="30" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                <rect x="38" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                {{-- Symmetric Ship Hull --}}
+                <path d="M10 27 L32 22 L54 27 L48 40 Q32 37 16 40 Z" fill="currentColor"/>
+                {{-- 2 Symmetric Ocean Wave Lines --}}
+                <path d="M12 46 Q22 43 32 46 T52 46" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M16 53 Q24 50.5 32 53 T48 53" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.8"/>
             </svg>
         </div>
         <h1 class="text-2xl font-bold text-white tracking-tight">CargoTrace</h1>
         <p class="text-sm text-slate-300 mt-1">Global Shipment Visibility &amp; Tracking Platform</p>
     </div>
 
-    {{-- Animated Maritime & Land Logistics Strip --}}
-    <div class="bg-[#0F274D]/85 backdrop-blur border border-[#1E3A8A] rounded-2xl px-4 py-3 shadow-lg overflow-hidden">
-        <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#38BDF8] mb-1.5">
-            <span>Sea &amp; Land Freight Corridor</span>
-            <span class="text-slate-300">Origin &rarr; Destination</span>
-        </div>
-
-        <svg class="w-full h-16" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {{-- Maritime Lane (Top): Cargo Vessel + Animated Waves --}}
-            <g class="anim-vessel">
-                {{-- Container Stack --}}
-                <rect x="10" y="7" width="8" height="5" rx="1" fill="#38BDF8"/>
-                <rect x="19" y="7" width="8" height="5" rx="1" fill="#FFFFFF"/>
-                <rect x="14" y="2" width="8" height="5" rx="1" fill="#2563EB" stroke="#38BDF8" stroke-width="0.6"/>
-                {{-- Bridge --}}
-                <rect x="29" y="4" width="5" height="8" rx="1" fill="#FFFFFF"/>
-                {{-- Hull --}}
-                <path d="M5 12 H38 L34 18 H9 Z" fill="#FFFFFF"/>
-                <path d="M7 15 H36 L34 18 H9 Z" fill="#38BDF8"/>
-            </g>
-            {{-- Ocean Wave Lines --}}
-            <g class="anim-wave" opacity="0.75">
-                <path d="M-20 22 Q -10 19 0 22 T 20 22 T 40 22 T 60 22 T 80 22 T 100 22 T 120 22 T 140 22 T 160 22 T 180 22 T 200 22 T 220 22 T 240 22 T 260 22 T 280 22 T 300 22 T 320 22 T 340 22 T 360 22"
-                      stroke="#38BDF8" stroke-width="1.3" stroke-linecap="round"/>
-            </g>
-
-            {{-- Land Lane (Bottom): Origin Pin -> Dashed Route -> Destination Pin + Logistics Truck --}}
-            <line x1="22" y1="53" x2="298" y2="53" stroke="#2563EB" stroke-width="1.6" class="anim-dash"/>
-
-            {{-- Origin Pin --}}
-            <circle cx="22" cy="53" r="6" fill="#38BDF8" class="anim-pin"/>
-            <circle cx="22" cy="53" r="3" fill="#FFFFFF"/>
-
-            {{-- Destination Pin --}}
-            <circle cx="298" cy="53" r="6" fill="#38BDF8" class="anim-pin"/>
-            <circle cx="298" cy="53" r="3" fill="#FFFFFF"/>
-
-            {{-- Logistics Container Truck --}}
-            <g class="anim-truck">
-                {{-- Container Trailer --}}
-                <rect x="4" y="37" width="22" height="11" rx="1.5" fill="#FFFFFF"/>
-                <rect x="6" y="39" width="18" height="2" rx="0.5" fill="#38BDF8"/>
-                {{-- Cab --}}
-                <path d="M27 40 H33 L36 44 V48 H27 Z" fill="#38BDF8"/>
-                <rect x="29" y="41.5" width="4" height="2.5" rx="0.5" fill="#0B1E3D"/>
-                {{-- Wheels --}}
-                <circle cx="10" cy="49" r="2.4" fill="#0B1E3D" stroke="#38BDF8" stroke-width="1.2"/>
-                <circle cx="21" cy="49" r="2.4" fill="#0B1E3D" stroke="#38BDF8" stroke-width="1.2"/>
-                <circle cx="32" cy="49" r="2.4" fill="#0B1E3D" stroke="#38BDF8" stroke-width="1.2"/>
-            </g>
-        </svg>
-    </div>
-
     {{-- Login Card --}}
-    <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
-        <h2 class="text-lg font-bold text-slate-800 mb-1" data-i18n="auth.login_heading">Sign In to Your Account</h2>
-        <p class="text-xs text-slate-500 mb-5" data-i18n="auth.login_sub">Enter your registered email and password.</p>
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 sm:p-8 border border-white/20">
+        <div class="text-center mb-5">
+            <h2 class="text-lg font-bold text-slate-800" data-i18n="auth.login_heading">Sign In to Your Account</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="auth.login_sub">Enter your registered email and password.</p>
+        </div>
 
         @if($errors->any())
             <div class="mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3.5 py-2.5 rounded-lg">
@@ -163,14 +75,14 @@
                 <label for="email" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.email">Email</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                        placeholder="name@cargotrace.test"
-                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div>
                 <label for="password" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.password">Password</label>
                 <input id="password" type="password" name="password" required
                        placeholder="••••••••"
-                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div class="flex items-center justify-between text-xs">
@@ -192,7 +104,7 @@
                 <div class="w-full border-t border-slate-200"></div>
             </div>
             <div class="relative flex justify-center text-xs">
-                <span class="bg-white px-3 text-slate-400 font-medium" data-i18n="auth.or_continue">or continue with</span>
+                <span class="bg-white/95 px-3 text-slate-400 font-medium" data-i18n="auth.or_continue">or continue with</span>
             </div>
         </div>
 
