@@ -6,7 +6,28 @@
     <title>Login — CargoTrace</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen bg-[#0B1E3D] flex items-center justify-center p-4">
+<body class="min-h-screen bg-[#0B1E3D] flex items-center justify-center p-4 relative">
+{{-- Top-Right Language Switcher --}}
+<div class="fixed top-4 right-4 z-50" id="lang-wrapper">
+    <button type="button" onclick="document.getElementById('lang-dropdown').classList.toggle('hidden')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1E3A8A] bg-[#0F274D] hover:bg-[#1E3A8A]/60 text-xs font-semibold text-white shadow-md transition">
+        <span id="current-lang-label">🌐 EN</span>
+        <svg class="w-3.5 h-3.5 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+    </button>
+    <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-[#0B1E3D] border border-[#1E3A8A] shadow-xl overflow-hidden z-50 text-slate-200">
+        <button type="button" onclick="setLanguage('en')" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[#1E3A8A]/60 hover:text-white flex items-center justify-between transition">
+            <span>English</span><span class="text-[#38BDF8] font-bold">EN</span>
+        </button>
+        <button type="button" onclick="setLanguage('id')" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[#1E3A8A]/60 hover:text-white flex items-center justify-between transition">
+            <span>Bahasa Indonesia</span><span class="text-[#38BDF8] font-bold">ID</span>
+        </button>
+        <button type="button" onclick="setLanguage('zh')" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[#1E3A8A]/60 hover:text-white flex items-center justify-between transition">
+            <span>中文 (Mandarin)</span><span class="text-[#38BDF8] font-bold">ZH</span>
+        </button>
+    </div>
+</div>
 <div class="w-full max-w-md space-y-6">
     {{-- Brand Header --}}
     <div class="text-center">
@@ -27,8 +48,8 @@
 
     {{-- Login Card --}}
     <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
-        <h2 class="text-lg font-bold text-slate-800 mb-1">Masuk ke Akun Anda</h2>
-        <p class="text-xs text-slate-500 mb-5">Silakan masukkan email dan password yang terdaftar.</p>
+        <h2 class="text-lg font-bold text-slate-800 mb-1" data-i18n="auth.login_heading">Sign In to Your Account</h2>
+        <p class="text-xs text-slate-500 mb-5" data-i18n="auth.login_sub">Enter your registered email and password.</p>
 
         @if($errors->any())
             <div class="mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3.5 py-2.5 rounded-lg">
@@ -39,14 +60,14 @@
         <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
             @csrf
             <div>
-                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.email">Email</label>
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                        placeholder="name@cargotrace.test"
                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
 
             <div>
-                <label for="password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                <label for="password" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="auth.password">Password</label>
                 <input id="password" type="password" name="password" required
                        placeholder="••••••••"
                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -55,11 +76,11 @@
             <div class="flex items-center justify-between text-xs">
                 <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
                     <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-                    <span>Remember me</span>
+                    <span data-i18n="auth.remember">Remember me</span>
                 </label>
             </div>
 
-            <button type="submit"
+            <button type="submit" data-i18n="auth.sign_in"
                     class="w-full py-2.5 px-4 bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white font-semibold text-sm rounded-lg shadow-sm shadow-[#2563EB]/25 transition">
                 Sign In
             </button>
@@ -71,7 +92,7 @@
                 <div class="w-full border-t border-slate-200"></div>
             </div>
             <div class="relative flex justify-center text-xs">
-                <span class="bg-white px-3 text-slate-400 font-medium">atau lanjutkan dengan</span>
+                <span class="bg-white px-3 text-slate-400 font-medium" data-i18n="auth.or_continue">or continue with</span>
             </div>
         </div>
 
@@ -104,8 +125,8 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
-            Don't have an account?
-            <a href="{{ route('register') }}" class="font-semibold text-[#38BDF8] hover:text-[#2563EB] hover:underline">Sign up</a>
+            <span data-i18n="auth.no_account">Don't have an account?</span>
+            <a href="{{ route('register') }}" data-i18n="auth.sign_up" class="font-semibold text-[#38BDF8] hover:text-[#2563EB] hover:underline">Sign up</a>
         </div>
     </div>
 
@@ -147,7 +168,15 @@
         text.innerHTML = 'Autentikasi <strong>' + provider + ' OAuth</strong> siap dihubungkan. Untuk pengujian demo, silakan klik salah satu Akun Demo di bawah.';
         notice.classList.remove('hidden');
     }
+    document.addEventListener('click', function (e) {
+        const w = document.getElementById('lang-wrapper');
+        const d = document.getElementById('lang-dropdown');
+        if (w && d && !w.contains(e.target)) {
+            d.classList.add('hidden');
+        }
+    });
 </script>
+@include('partials.i18n')
 </body>
 </html>
 

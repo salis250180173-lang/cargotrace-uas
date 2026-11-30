@@ -18,51 +18,51 @@
                     {{ $welcomeInitials }}
                 </div>
                 <p class="text-sm font-medium text-white truncate">
-                    Welcome back, <span class="font-bold">{{ $authUser->name }}!</span>
+                    <span data-i18n="welcome.back_prefix">Welcome back,</span> <span class="font-bold">{{ $authUser->name }}!</span>
                 </p>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30">
                     {{ strtoupper($authUser->role) }}
                 </span>
             </div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] flex items-center gap-1.5 shrink-0">
-                <span>&bull; SECURE SESSION ACTIVE</span>
+                <span data-i18n="welcome.session_active">&bull; SECURE SESSION ACTIVE</span>
             </div>
         </div>
 
         {{-- Baris 2: Hero Welcome Card --}}
         <div class="bg-gradient-to-r from-[#0B1E3D] via-[#0F274D] to-[#132F5C] border border-[#1E3A8A] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-md">
             <div class="min-w-0">
-                <p class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]" data-i18n="welcome.portal_label">
                     SHIPMENT VISIBILITY &amp; TRACKING PORTAL
                 </p>
                 <h2 class="text-xl sm:text-2xl font-bold text-white mt-1 tracking-tight">
-                    Welcome, {{ $authUser->name }}
+                    <span data-i18n="welcome.hero_prefix">Welcome,</span> {{ $authUser->name }}
                     <span class="text-[#38BDF8] font-semibold">&bull; {{ $orgLabel }}</span>
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl" data-i18n="welcome.hero_desc">
                     Monitor global cargo movements, carrier delay rates, live route coordinates, and operational exceptions in real time.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                 @if($authUser->hasRole(['admin', 'operator']))
-                    <a href="{{ route('shipments.create') }}"
+                    <a href="{{ route('shipments.create') }}" data-i18n="welcome.btn_new_shipment"
                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm shadow-[#2563EB]/30 transition">
                         + New Shipment
                     </a>
                 @else
-                    <a href="{{ route('tracking.index') }}"
+                    <a href="{{ route('tracking.index') }}" data-i18n="welcome.btn_track_shipments"
                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm shadow-[#2563EB]/30 transition">
                         Track Shipments
                     </a>
                 @endif
 
-                <a href="{{ route('shipments.index') }}"
+                <a href="{{ route('shipments.index') }}" data-i18n="welcome.btn_my_shipments"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#1E3A8A]/50 hover:bg-[#1E3A8A]/80 border border-[#38BDF8]/30 text-white transition">
                     My Shipments
                 </a>
 
-                <a href="{{ route('tracking.index') }}"
+                <a href="{{ route('tracking.index') }}" data-i18n="welcome.btn_live_map"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/40 text-[#38BDF8] transition">
                     Live Map
                 </a>
@@ -80,7 +80,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium text-slate-500">Total Shipments</p>
+                <p class="text-xs font-medium text-slate-500" data-i18n="card.total_shipments">Total Shipments</p>
                 <p class="text-2xl font-bold text-slate-800">{{ number_format($totalShipments) }}</p>
             </div>
         </div>
@@ -93,7 +93,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium text-slate-500">In Transit</p>
+                <p class="text-xs font-medium text-slate-500" data-i18n="card.in_transit">In Transit</p>
                 <p class="text-2xl font-bold text-slate-800">{{ number_format($inTransitCount) }}</p>
             </div>
         </div>
@@ -106,7 +106,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium text-slate-500">Delivered</p>
+                <p class="text-xs font-medium text-slate-500" data-i18n="card.delivered">Delivered</p>
                 <p class="text-2xl font-bold text-slate-800">{{ number_format($deliveredCount) }}</p>
             </div>
         </div>
@@ -119,7 +119,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium text-slate-500">Delayed</p>
+                <p class="text-xs font-medium text-slate-500" data-i18n="card.delayed">Delayed</p>
                 <p class="text-2xl font-bold text-slate-800">{{ number_format($delayedCount) }}</p>
             </div>
         </div>
@@ -132,7 +132,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-medium text-slate-500">Open Exceptions</p>
+                <p class="text-xs font-medium text-slate-500" data-i18n="card.open_exceptions">Open Exceptions</p>
                 <p class="text-2xl font-bold text-slate-800">{{ number_format($openExceptionsCount) }}</p>
             </div>
         </div>
@@ -144,7 +144,7 @@
         <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
             <div class="flex items-start justify-between mb-4">
                 <div>
-                    <h2 class="font-bold text-slate-800 text-base">Shipments by Status</h2>
+                    <h2 class="font-bold text-slate-800 text-base" data-i18n="card.shipments_by_status">Shipments by Status</h2>
                     <p class="text-xs text-slate-500">Overview of shipments by status</p>
                 </div>
                 <div class="bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1 text-right">
@@ -160,7 +160,7 @@
         {{-- Doughnut Chart: Delay Rate by Carrier --}}
         <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
             <div class="mb-4">
-                <h2 class="font-bold text-slate-800 text-base">Delay Rate by Carrier</h2>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="card.delay_rate_by_carrier">Delay Rate by Carrier</h2>
                 <p class="text-xs text-slate-500">Distribution of delay rates across carriers</p>
             </div>
             <div class="flex items-center gap-4 flex-1">
@@ -192,7 +192,7 @@
         <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
             <div class="mb-3 flex items-center justify-between">
                 <div>
-                    <h2 class="font-bold text-slate-800 text-base">Shipment Map</h2>
+                    <h2 class="font-bold text-slate-800 text-base" data-i18n="card.shipment_map">Shipment Map</h2>
                     <p class="text-xs text-slate-500">Real-time shipment routes and locations</p>
                 </div>
                 <a href="{{ route('tracking.index') }}" class="text-xs font-medium text-blue-600 hover:underline">Full View</a>
@@ -205,7 +205,7 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Recent Shipments</h2>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="card.recent_shipments">Recent Shipments</h2>
                 <p class="text-xs text-slate-500">Live overview of all shipments</p>
             </div>
 
