@@ -61,6 +61,12 @@
         <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm p-5">
             <h3 class="font-bold text-slate-800 text-sm mb-3">Interactive Route & Tracking Map</h3>
             <div id="shipmentDetailMap" class="w-full h-80 rounded-lg border border-slate-200"></div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600">
+                <span>&#x1F535; Pelabuhan Asal / Maritime Lane</span>
+                <span>&#x1F7E2; Tujuan / Delivered</span>
+                <span>&#x1F7E0; Jalur Transit / Darat</span>
+                <span>&#x1F534; Delay / Exception Flagged</span>
+            </div>
         </div>
 
         {{-- Right Info: Weather, Cost & Currency Converter, Items --}}
@@ -292,6 +298,7 @@
 @endsection
 
 @push('scripts')
+@include('partials.map-helpers')
 <script>
     const detailMap = L.map('shipmentDetailMap').setView([0, 100], 2);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -299,11 +306,13 @@
     }).addTo(detailMap);
 
     const routePoints = [];
+    const shipmentIsDelayed = @json((bool) $shipment->is_delayed);
+    const shipmentIsDelivered = @json($shipment->current_status === 'DELIVERED');
 
     @if($shipment->originLocation && $shipment->originLocation->latitude && $shipment->originLocation->longitude)
         const originCoords = [{{ $shipment->originLocation->latitude }}, {{ $shipment->originLocation->longitude }}];
         routePoints.push(originCoords);
-        L.marker(originCoords).addTo(detailMap)
+        L.marker(originCoords, { icon: createCargoDivIcon('origin') }).addTo(detailMap)
             .bindPopup('<strong>Origin:</strong> {{ e($shipment->originLocation->name) }} ({{ $shipment->originLocation->location_code }})');
     @endif
 
@@ -311,11 +320,8 @@
         @if($ev->latitude && $ev->longitude)
             const evCoords{{ $ev->id }} = [{{ $ev->latitude }}, {{ $ev->longitude }}];
             routePoints.push(evCoords{{ $ev->id }});
-            L.circleMarker(evCoords{{ $ev->id }}, {
-                radius: 7,
-                color: '#1d4ed8',
-                fillColor: '#3b82f6',
-                fillOpacity: 0.9
+            L.marker(evCoords{{ $ev->id }}, {
+                icon: createCargoDivIcon(shipmentIsDelayed ? 'delayed' : 'transit')
             }).addTo(detailMap).bindPopup(
                 '<strong>{{ e($ev->location_name) }}</strong><br>Status: {{ $ev->status }}<br>{{ $ev->recorded_at->format("Y-m-d H:i") }}'
             );
@@ -325,12 +331,17 @@
     @if($shipment->destinationLocation && $shipment->destinationLocation->latitude && $shipment->destinationLocation->longitude)
         const destCoords = [{{ $shipment->destinationLocation->latitude }}, {{ $shipment->destinationLocation->longitude }}];
         routePoints.push(destCoords);
-        L.marker(destCoords).addTo(detailMap)
+        L.marker(destCoords, { icon: createCargoDivIcon('destination') }).addTo(detailMap)
             .bindPopup('<strong>Destination:</strong> {{ e($shipment->destinationLocation->name) }} ({{ $shipment->destinationLocation->location_code }})');
     @endif
 
     if (routePoints.length >= 2) {
-        L.polyline(routePoints, { color: '#2563eb', weight: 3 }).addTo(detailMap);
+        const detailLineOpts = shipmentIsDelayed
+            ? { color: '#DC2626', weight: 3.5, dashArray: '8, 6', opacity: 0.9 }
+            : (shipmentIsDelivered
+                ? { color: '#16A34A', weight: 3.5, opacity: 0.9 }
+                : { color: '#2563EB', weight: 3.5, opacity: 0.85 });
+        L.polyline(routePoints, detailLineOpts).addTo(detailMap);
     }
     if (routePoints.length > 0) {
         detailMap.fitBounds(routePoints, { padding: [35, 35], maxZoom: 6 });

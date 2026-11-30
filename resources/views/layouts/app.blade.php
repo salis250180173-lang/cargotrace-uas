@@ -25,15 +25,16 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0B1E3D] text-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out shrink-0">
         {{-- Brand Logo --}}
         <div class="h-16 flex items-center gap-3 px-6 border-b border-[#1E3A8A]/60">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center text-white shadow-md shadow-[#2563EB]/25 border border-[#38BDF8]/30">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 3h6v3H9V3z" fill="currentColor"/>
-                    <path d="M6 6h12v4H6V6z" fill="currentColor" fill-opacity="0.9"/>
-                    <rect x="8" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                    <rect x="11" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                    <rect x="14" y="7.2" width="2" height="1.6" rx="0.4" fill="#2563eb"/>
-                    <path d="M3 10.5l9-2 9 2-2.2 5.8c-.4.9-1.3 1.4-2.3 1.2-1.2-.2-2.2-.8-3.5-.8s-2.3.6-3.5.8c-1 .2-1.9-.3-2.3-1.2L3 10.5z" fill="currentColor"/>
-                    <path d="M2 19.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-md shadow-blue-600/25 border border-[#38BDF8]/30 shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="28" y="10" width="8" height="6" rx="1.5" fill="currentColor"/>
+                    <rect x="18" y="16" width="28" height="10" rx="2" fill="currentColor" fill-opacity="0.92"/>
+                    <rect x="22" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                    <rect x="30" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                    <rect x="38" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                    <path d="M10 27 L32 22 L54 27 L48 40 Q32 37 16 40 Z" fill="currentColor"/>
+                    <path d="M12 46 Q22 43 32 46 T52 46" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M16 53 Q24 50.5 32 53 T48 53" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.8"/>
                 </svg>
             </div>
             <span class="text-white font-bold text-lg tracking-tight">CargoTrace</span>

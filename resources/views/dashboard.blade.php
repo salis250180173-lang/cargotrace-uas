@@ -198,6 +198,12 @@
                 <a href="{{ route('tracking.index') }}" class="text-xs font-medium text-blue-600 hover:underline">Full View</a>
             </div>
             <div id="dashboardMap" class="w-full h-52 rounded-lg border border-slate-200 overflow-hidden"></div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                <span>&#x1F535; Pelabuhan Asal / Maritime Lane</span>
+                <span>&#x1F7E2; Tujuan / Delivered</span>
+                <span>&#x1F7E0; Jalur Transit / Darat</span>
+                <span>&#x1F534; Delay / Exception Flagged</span>
+            </div>
         </div>
     </div>
 
@@ -339,6 +345,7 @@
 @endsection
 
 @push('scripts')
+@include('partials.map-helpers')
 <script>
     // 1. Bar Chart: Shipments by Status
     const statusCtx = document.getElementById('statusBarChart').getContext('2d');
@@ -406,34 +413,43 @@
 
     mapShipments.forEach(s => {
         const points = [];
+        const isDelayed = Boolean(s.is_delayed);
+        const isDelivered = s.status === 'DELIVERED';
+
         if (s.origin && s.origin.lat && s.origin.lng) {
-            points.push([s.origin.lat, s.origin.lng]);
-            bounds.push([s.origin.lat, s.origin.lng]);
+            const originPt = [s.origin.lat, s.origin.lng];
+            points.push(originPt);
+            bounds.push(originPt);
+            L.marker(originPt, { icon: createCargoDivIcon('origin') })
+                .addTo(map)
+                .bindPopup(`<strong>Origin: ${s.origin.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
         }
         if (s.current && s.current.lat && s.current.lng) {
-            points.push([s.current.lat, s.current.lng]);
-            bounds.push([s.current.lat, s.current.lng]);
-            L.circleMarker([s.current.lat, s.current.lng], {
-                radius: 7,
-                color: s.is_delayed ? '#dc2626' : '#2563eb',
-                fillColor: s.is_delayed ? '#ef4444' : '#3b82f6',
-                fillOpacity: 0.9
-            }).addTo(map).bindPopup(
-                `<strong>${s.shipment_number}</strong><br>Carrier: ${s.carrier}<br>Status: ${s.status}<br><a href="${s.url}" style="color:#2563eb;">Detail &rarr;</a>`
-            );
+            const curPt = [s.current.lat, s.current.lng];
+            points.push(curPt);
+            bounds.push(curPt);
+            const curVariant = isDelayed ? 'delayed' : (isDelivered ? 'destination' : 'maritime');
+            L.marker(curPt, { icon: createCargoDivIcon(curVariant) })
+                .addTo(map)
+                .bindPopup(
+                    `<strong>${s.shipment_number}</strong><br>Carrier: ${s.carrier}<br>Status: ${s.status}<br><a href="${s.url}" style="color:#2563eb;">Detail &rarr;</a>`
+                );
         }
         if (s.destination && s.destination.lat && s.destination.lng) {
-            points.push([s.destination.lat, s.destination.lng]);
-            bounds.push([s.destination.lat, s.destination.lng]);
+            const destPt = [s.destination.lat, s.destination.lng];
+            points.push(destPt);
+            bounds.push(destPt);
+            L.marker(destPt, { icon: createCargoDivIcon('destination') })
+                .addTo(map)
+                .bindPopup(`<strong>Destination: ${s.destination.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
         }
         if (points.length >= 2) {
-            L.polyline(points, {
-                color: s.is_delayed ? '#dc2626' : '#2563eb',
-                weight: 2.5,
-                dashArray: '5, 5'
-            }).addTo(map);
-        } else if (points.length === 1) {
-            L.marker(points[0]).addTo(map).bindPopup(`<strong>${s.shipment_number}</strong> (${s.status})`);
+            const lineOpts = isDelayed
+                ? { color: '#DC2626', weight: 3, dashArray: '8, 6', opacity: 0.9 }
+                : (isDelivered
+                    ? { color: '#16A34A', weight: 3, opacity: 0.9 }
+                    : { color: '#2563EB', weight: 3, opacity: 0.85 });
+            L.polyline(points, lineOpts).addTo(map);
         }
     });
 

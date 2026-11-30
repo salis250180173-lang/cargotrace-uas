@@ -100,16 +100,40 @@
 
                 <div>
                     <label for="password" class="block text-xs font-semibold text-slate-200 mb-1"><span data-i18n="auth.password">Password</span> <span class="text-[#38BDF8]">*</span></label>
-                    <input id="password" type="password" name="password" required minlength="8"
-                           placeholder="Min. 8 characters"
-                           class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:border-[#38BDF8]">
+                    <div class="relative">
+                        <input id="password" type="password" name="password" required minlength="8"
+                               placeholder="Min. 8 characters"
+                               class="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:border-[#38BDF8]">
+                        <button type="button" onclick="togglePasswordVisibility('password', this)" aria-label="Toggle password visibility"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#38BDF8] focus:outline-none">
+                            <svg class="w-4 h-4 eye-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg class="w-4 h-4 eye-closed hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div>
                     <label for="password_confirmation" class="block text-xs font-semibold text-slate-200 mb-1"><span data-i18n="auth.confirm_password">Confirm Password</span> <span class="text-[#38BDF8]">*</span></label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" required minlength="8"
-                           placeholder="Repeat password"
-                           class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:border-[#38BDF8]">
+                    <div class="relative">
+                        <input id="password_confirmation" type="password" name="password_confirmation" required minlength="8"
+                               placeholder="Repeat password"
+                               class="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:border-[#38BDF8]">
+                        <button type="button" onclick="togglePasswordVisibility('password_confirmation', this)" aria-label="Toggle confirm password visibility"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#38BDF8] focus:outline-none">
+                            <svg class="w-4 h-4 eye-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg class="w-4 h-4 eye-closed hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -134,6 +158,19 @@
     </div>
 </div>
 <script>
+    function togglePasswordVisibility(inputId, btnElement) {
+        const input = document.getElementById(inputId);
+        if (!input || !btnElement) return;
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        const eyeOpen = btnElement.querySelector('.eye-open');
+        const eyeClosed = btnElement.querySelector('.eye-closed');
+        if (eyeOpen && eyeClosed) {
+            eyeOpen.classList.toggle('hidden', isPassword);
+            eyeClosed.classList.toggle('hidden', !isPassword);
+        }
+    }
+
     document.addEventListener('click', function (e) {
         const w = document.getElementById('lang-wrapper');
         const d = document.getElementById('lang-dropdown');
