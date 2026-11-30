@@ -4,6 +4,72 @@
 @section('page-title', 'Dashboard')
 
 @section('content')
+    {{-- Welcome Banner Ganda (Royal Navy + Sapphire/Sky Blue) --}}
+    @php
+        $authUser = auth()->user();
+        $welcomeInitials = collect(explode(' ', $authUser->name))->map(fn ($w) => strtoupper(substr($w, 0, 1)))->take(2)->implode('');
+        $orgLabel = session('company_name') ?: 'CargoTrace Global';
+    @endphp
+    <div class="space-y-3">
+        {{-- Baris 1: Status Bar --}}
+        <div class="bg-[#0B1E3D] border border-[#1E3A8A] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-[#38BDF8]/30">
+                    {{ $welcomeInitials }}
+                </div>
+                <p class="text-sm font-medium text-white truncate">
+                    Welcome back, <span class="font-bold">{{ $authUser->name }}!</span>
+                </p>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30">
+                    {{ strtoupper($authUser->role) }}
+                </span>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] flex items-center gap-1.5 shrink-0">
+                <span>&bull; SECURE SESSION ACTIVE</span>
+            </div>
+        </div>
+
+        {{-- Baris 2: Hero Welcome Card --}}
+        <div class="bg-gradient-to-r from-[#0B1E3D] via-[#0F274D] to-[#132F5C] border border-[#1E3A8A] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-md">
+            <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]">
+                    SHIPMENT VISIBILITY &amp; TRACKING PORTAL
+                </p>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1 tracking-tight">
+                    Welcome, {{ $authUser->name }}
+                    <span class="text-[#38BDF8] font-semibold">&bull; {{ $orgLabel }}</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+                    Monitor global cargo movements, carrier delay rates, live route coordinates, and operational exceptions in real time.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                @if($authUser->hasRole(['admin', 'operator']))
+                    <a href="{{ route('shipments.create') }}"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm shadow-[#2563EB]/30 transition">
+                        + New Shipment
+                    </a>
+                @else
+                    <a href="{{ route('tracking.index') }}"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm shadow-[#2563EB]/30 transition">
+                        Track Shipments
+                    </a>
+                @endif
+
+                <a href="{{ route('shipments.index') }}"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#1E3A8A]/50 hover:bg-[#1E3A8A]/80 border border-[#38BDF8]/30 text-white transition">
+                    My Shipments
+                </a>
+
+                <a href="{{ route('tracking.index') }}"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/40 text-[#38BDF8] transition">
+                    Live Map
+                </a>
+            </div>
+        </div>
+    </div>
+
     {{-- Row 1: 5 Stat Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {{-- Total Shipments --}}
@@ -188,7 +254,7 @@
 
                 @if(auth()->user()->hasRole(['admin', 'operator']))
                     <a href="{{ route('shipments.create') }}"
-                       class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] hover:from-[#1D4ED8] hover:to-[#0891B2] text-white shadow-sm transition">
+                       class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm transition">
                         + New Shipment
                     </a>
                 @endif

@@ -6,11 +6,11 @@
     <title>Login — CargoTrace</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen bg-[#0f172a] flex items-center justify-center p-4">
+<body class="min-h-screen bg-[#0B1E3D] flex items-center justify-center p-4">
 <div class="w-full max-w-md space-y-6">
     {{-- Brand Header --}}
     <div class="text-center">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-white shadow-lg shadow-cyan-500/25 mb-3">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-lg shadow-[#2563EB]/30 border border-[#38BDF8]/30 mb-3">
             <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M9 3h6v3H9V3z" fill="currentColor"/>
                 <path d="M6 6h12v4H6V6z" fill="currentColor" fill-opacity="0.9"/>
@@ -60,7 +60,7 @@
             </div>
 
             <button type="submit"
-                    class="w-full py-2.5 px-4 bg-gradient-to-r from-[#2563EB] to-[#06B6D4] hover:from-[#1D4ED8] hover:to-[#0891B2] text-white font-semibold text-sm rounded-lg shadow-sm shadow-blue-600/20 transition">
+                    class="w-full py-2.5 px-4 bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white font-semibold text-sm rounded-lg shadow-sm shadow-[#2563EB]/25 transition">
                 Sign In
             </button>
         </form>
@@ -76,7 +76,7 @@
         </div>
 
         {{-- OAuth Simulation Notice --}}
-        <div id="oauth-notice" class="hidden mb-3 rounded-lg border border-[#06B6D4]/40 bg-cyan-50 px-3.5 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-2">
+        <div id="oauth-notice" class="hidden mb-3 rounded-lg border border-[#38BDF8]/50 bg-sky-50 px-3.5 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-2">
             <span id="oauth-notice-text"></span>
             <button type="button" onclick="document.getElementById('oauth-notice').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold leading-none">&times;</button>
         </div>
@@ -102,29 +102,34 @@
                 <span>Continue with Apple</span>
             </button>
         </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+            Don't have an account?
+            <a href="{{ route('register') }}" class="font-semibold text-[#38BDF8] hover:text-[#2563EB] hover:underline">Sign up</a>
+        </div>
     </div>
 
     {{-- Demo Accounts Helper Card --}}
-    <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4 text-xs text-slate-300">
+    <div class="bg-[#0F274D] border border-[#1E3A8A] rounded-2xl p-4 text-xs text-slate-300">
         <p class="font-semibold text-white mb-2 flex items-center justify-between">
             <span>Akun Demo (Klik untuk isi otomatis)</span>
-            <span class="text-[10px] text-slate-400 font-normal">Password: <code class="text-blue-300">password</code></span>
+            <span class="text-[10px] text-slate-400 font-normal">Password: <code class="text-[#38BDF8]">password</code></span>
         </p>
         <div class="grid grid-cols-1 gap-2">
             <button type="button" onclick="fillDemo('admin@cargotrace.test')"
-                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition text-left">
-                <span><strong class="text-purple-300">Admin:</strong> admin@cargotrace.test</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">Full Access</span>
+                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#0B1E3D]/80 hover:bg-[#1E3A8A]/60 transition text-left">
+                <span><strong class="text-indigo-300">Admin:</strong> admin@cargotrace.test</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Full Access</span>
             </button>
             <button type="button" onclick="fillDemo('operator@cargotrace.test')"
-                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition text-left">
+                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#0B1E3D]/80 hover:bg-[#1E3A8A]/60 transition text-left">
                 <span><strong class="text-blue-300">Operator:</strong> operator@cargotrace.test</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">Operations</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#2563EB]/25 text-blue-300">Operations</span>
             </button>
             <button type="button" onclick="fillDemo('customer@cargotrace.test')"
-                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition text-left">
-                <span><strong class="text-emerald-300">Customer:</strong> customer@cargotrace.test</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">My Shipments</span>
+                    class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#0B1E3D]/80 hover:bg-[#1E3A8A]/60 transition text-left">
+                <span><strong class="text-[#38BDF8]">Customer:</strong> customer@cargotrace.test</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8]">My Shipments</span>
             </button>
         </div>
     </div>
