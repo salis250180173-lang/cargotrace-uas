@@ -31,17 +31,31 @@
 
         {{-- Baris 2: Hero Welcome Card --}}
         <div class="bg-gradient-to-r from-[#0B1E3D] via-[#0F274D] to-[#132F5C] border border-[#1E3A8A] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-md">
-            <div class="min-w-0">
-                <p class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]" data-i18n="welcome.portal_label">
-                    SHIPMENT VISIBILITY &amp; TRACKING PORTAL
-                </p>
-                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1 tracking-tight">
-                    <span data-i18n="welcome.hero_prefix">Welcome,</span> {{ $authUser->name }}
-                    <span class="text-[#38BDF8] font-semibold">&bull; {{ $orgLabel }}</span>
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl" data-i18n="welcome.hero_desc">
-                    Monitor global cargo movements, carrier delay rates, live route coordinates, and operational exceptions in real time.
-                </p>
+            <div class="flex items-start gap-4 min-w-0">
+                <div class="hidden sm:flex w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] border border-[#38BDF8]/30 items-center justify-center text-white shrink-0 shadow-sm">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="28" y="10" width="8" height="6" rx="1.5" fill="currentColor"/>
+                        <rect x="18" y="16" width="28" height="10" rx="2" fill="currentColor" fill-opacity="0.92"/>
+                        <rect x="22" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                        <rect x="30" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                        <rect x="38" y="19" width="4" height="4" rx="1" fill="#2563EB"/>
+                        <path d="M10 27 L32 22 L54 27 L48 40 Q32 37 16 40 Z" fill="currentColor"/>
+                        <path d="M12 46 Q22 43 32 46 T52 46" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M16 53 Q24 50.5 32 53 T48 53" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8]" data-i18n="welcome.portal_label">
+                        SHIPMENT VISIBILITY &amp; TRACKING PORTAL
+                    </p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white mt-1 tracking-tight">
+                        <span data-i18n="welcome.hero_prefix">Welcome,</span> {{ $authUser->name }}
+                        <span class="text-[#38BDF8] font-semibold">&bull; {{ $orgLabel }}</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl" data-i18n="welcome.hero_desc">
+                        Monitor global cargo movements, carrier delay rates, live route coordinates, and operational exceptions in real time.
+                    </p>
+                </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -73,7 +87,7 @@
     {{-- Row 1: 5 Stat Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {{-- Total Shipments --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#2563EB] shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#2563EB] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#2563EB]/15 to-[#06B6D4]/20 text-[#2563EB] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -86,7 +100,7 @@
         </div>
 
         {{-- In Transit --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#06B6D4] shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#06B6D4] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-cyan-100 text-[#06B6D4] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
@@ -99,7 +113,7 @@
         </div>
 
         {{-- Delivered --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -112,7 +126,7 @@
         </div>
 
         {{-- Delayed --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -125,7 +139,7 @@
         </div>
 
         {{-- Open Exceptions --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 hover:shadow-md transition p-4 flex items-center gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />

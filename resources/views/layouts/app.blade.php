@@ -13,6 +13,11 @@
 
     <style>
         .leaflet-container { font-family: inherit; z-index: 1; }
+        @media print {
+            #sidebar, #sidebar-backdrop, header, .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            main { padding: 0 !important; }
+        }
     </style>
     @stack('styles')
 </head>

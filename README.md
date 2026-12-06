@@ -1,11 +1,13 @@
-# CargoTrace: Global Shipment Visibility & Tracking Platform
+# CargoTrace — Global Shipment Visibility & Tracking Platform
 
-## Project Overview
+## Project Overview & Problem Statement
 
-**CargoTrace** is a full-stack Laravel 13 web and REST API platform for end-to-end global shipment visibility, real-time route tracking, delay/ETA monitoring, exception management, and multi-role logistics operations. It is built with a clean **Service Layer architecture**, separating business rules from thin Web/API Controllers and enforcing strict server-side authorization.
+Global freight and logistics operations often suffer from fragmented carrier updates, inconsistent milestone reporting, and delayed visibility into customs holds or port congestion. Operators lack a unified command center to enforce sequential shipment state transitions, while customers have no real-time view of route progress, ETA slippage, or localized weather impacts.
 
-- **Live Demo**: [https://web-production-005737b3.up.railway.app](https://web-production-005737b3.up.railway.app)
-- **Demo Credentials**: `operator@cargotrace.test` / `customer@cargotrace.test` (password: `password`) — see [Demo Accounts](#demo-accounts) below.
+**CargoTrace** is a full-stack Laravel 13 web and REST API platform built to solve this problem by providing end-to-end global shipment visibility, interactive route mapping, deterministic ETA/delay evaluation, exception workflow management, and strict multi-role access control. It follows a clean **Service Layer architecture**, separating business rules from thin Web/API Controllers and enforcing server-side authorization via Policies and Middleware.
+
+- **Live Demo (Railway)**: [https://web-production-005737b3.up.railway.app](https://web-production-005737b3.up.railway.app)
+- **Demo Credentials**: `admin@cargotrace.test`, `operator@cargotrace.test`, `customer@cargotrace.test` (password: `password`) — see [Demo Accounts](#demo-accounts) below.
 
 ---
 
@@ -27,7 +29,30 @@
 
 ---
 
-## System Architecture
+## Business Rules
+
+1. **Shipment Lifecycle State Machine**:
+   - Transitions are strictly sequential: `CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED`.
+   - Invalid stage jumps or backward transitions from terminal states (`DELIVERED`) are rejected server-side.
+2. **Deterministic ETA & Delay Thresholds**:
+   - Delay duration is computed from `estimated_arrival` vs. `expected_arrival` (in hours).
+   - A shipment is flagged `is_delayed = true` when delay hours meet or exceed `CARGOTRACE_DELAY_THRESHOLD_HOURS` (default: `12` hours).
+   - Severity classification rules:
+     - `NONE` (`0h`): On Time
+     - `LOW` (`0–6h`): Minor delay
+     - `MEDIUM` (`>6–24h`): Moderate operational delay
+     - `HIGH` (`>24h`): Critical delay
+3. **Chronological Tracking & Exception Workflows**:
+   - Tracking events are append-only (`recorded_at` cannot precede the latest recorded event) and automatically synchronize shipment status and customer notifications.
+   - Exceptions follow `OPEN -> INVESTIGATING -> RESOLVED` with `detected_at` and `resolved_at` audit timestamps.
+
+---
+
+## Tech Stack & System Architecture
+
+- **Backend**: PHP 8.4+, Laravel 13, Laravel Sanctum (REST API tokens), MySQL
+- **Frontend**: Blade Templates, Tailwind CSS, Leaflet.js (OpenStreetMap), Chart.js
+- **External Integrations**: OpenWeatherMap API, ExchangeRate-API (5s timeout with graceful fallback)
 
 ```text
 app/
@@ -426,8 +451,15 @@ Import [`postman_collection.json`](./postman_collection.json) into Postman to te
 
 ---
 
-## Deployment Guide
+## Deployment Guide & Railway Live Deployment Notes
 
+### Railway Production Deployment
+- **Live URL**: [https://web-production-005737b3.up.railway.app](https://web-production-005737b3.up.railway.app)
+- **Database**: Managed Railway MySQL service wired via `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` (or `DATABASE_URL`).
+- **Start Command / Migrations**: Runs `php artisan migrate --force` and seeds initial demo accounts/carriers/locations so the live demo is immediately testable.
+- **Environment**: `APP_ENV=production`, `APP_DEBUG=false`, `CARGOTRACE_DELAY_THRESHOLD_HOURS=12`.
+
+### General Production Checklist
 1. Set `APP_ENV=production` and `APP_DEBUG=false` in `.env`.
 2. Ensure `.env` is never committed to version control (protected by `.gitignore`).
 3. Run optimizations:

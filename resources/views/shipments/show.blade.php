@@ -55,6 +55,73 @@
         </div>
     </div>
 
+    {{-- ETA & Delay Evaluation Card --}}
+    @php
+        $delayHours = (float) ($shipment->delay_hours ?? 0);
+        if ($delayHours > 0) {
+            $wholeH = (int) floor($delayHours);
+            $remM = (int) round(($delayHours - $wholeH) * 60);
+            $delayText = $wholeH . 'h' . ($remM > 0 ? ' ' . $remM . 'm' : '') . ' (' . number_format($delayHours, 1) . 'h)';
+        } else {
+            $delayText = 'On Schedule (0h)';
+        }
+
+        $severityKey = $shipment->delay_severity ?? 'NONE';
+        $severityStyles = [
+            'NONE'   => ['label' => 'ON TIME', 'class' => 'bg-blue-100 text-blue-800 border-blue-200'],
+            'LOW'    => ['label' => 'LOW (0–6h)', 'class' => 'bg-yellow-100 text-yellow-800 border-yellow-200'],
+            'MEDIUM' => ['label' => 'MEDIUM (>6–24h)', 'class' => 'bg-orange-100 text-orange-800 border-orange-200'],
+            'HIGH'   => ['label' => 'HIGH (>24h)', 'class' => 'bg-rose-100 text-rose-800 border-rose-200'],
+        ];
+        $sev = $severityStyles[$severityKey] ?? $severityStyles['NONE'];
+        $thresholdHours = config('cargotrace.delay_threshold_hours', 12);
+    @endphp
+    <div class="bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl shadow-sm p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+                <h3 class="font-bold text-[#0B1E3D] text-sm">ETA &amp; Delay Evaluation</h3>
+                <p class="text-[11px] text-slate-600">
+                    Threshold Rule: Delay flagged when &ge; {{ $thresholdHours }}h &bull; Severity: ON TIME (0h), LOW (0–6h), MEDIUM (&gt;6–24h), HIGH (&gt;24h)
+                </p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase border {{ $sev['class'] }} self-start sm:self-auto">
+                {{ $sev['label'] }}
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white/90 border border-[#DBEAFE] rounded-lg p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Expected Arrival</p>
+                <p class="text-sm font-bold text-[#0B1E3D] mt-1">
+                    {{ $shipment->expected_arrival?->format('Y-m-d H:i') ?? 'Not scheduled' }}
+                </p>
+            </div>
+
+            <div class="bg-white/90 border border-[#DBEAFE] rounded-lg p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Estimated Arrival</p>
+                <p class="text-sm font-bold text-[#0B1E3D] mt-1">
+                    {{ $shipment->estimated_arrival?->format('Y-m-d H:i') ?? 'Not updated' }}
+                </p>
+            </div>
+
+            <div class="bg-white/90 border border-[#DBEAFE] rounded-lg p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Delay Duration</p>
+                <p class="text-sm font-bold {{ $delayHours > 0 ? 'text-rose-600' : 'text-[#2563EB]' }} mt-1">
+                    {{ $delayText }}
+                </p>
+            </div>
+
+            <div class="bg-white/90 border border-[#DBEAFE] rounded-lg p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Severity Rule Badge</p>
+                <div class="mt-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold uppercase border {{ $sev['class'] }}">
+                        {{ $sev['label'] }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Map + Weather + Currency Conversion --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {{-- Interactive Leaflet Map --}}
