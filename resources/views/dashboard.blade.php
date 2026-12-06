@@ -209,7 +209,10 @@
                     <h2 class="font-bold text-slate-800 text-base" data-i18n="card.shipment_map">Shipment Map</h2>
                     <p class="text-xs text-slate-500">Real-time shipment routes and locations</p>
                 </div>
-                <a href="{{ route('tracking.index') }}" class="text-xs font-medium text-blue-600 hover:underline">Full View</a>
+                <button type="button" onclick="openFullMapModal()"
+                        class="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline focus:outline-none focus:ring-2 focus:ring-[#38BDF8] rounded px-1.5 py-0.5 transition">
+                    Full View
+                </button>
             </div>
             <div id="dashboardMap" class="w-full h-52 rounded-lg border border-slate-200 overflow-hidden"></div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
@@ -356,6 +359,43 @@
             </div>
         @endif
     </div>
+
+    {{-- Full View Shipment Map Modal (Royal Navy / Sapphire Blue) --}}
+    <div id="fullMapModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07142B]/80 backdrop-blur-sm"
+         role="dialog" aria-modal="true" aria-labelledby="fullMapModalTitle"
+         onclick="if (event.target === this) closeFullMapModal()">
+        <div class="w-full max-w-6xl bg-[#0B1E3D] border border-[#1E3A8A] rounded-2xl shadow-2xl overflow-hidden text-white">
+            <div class="px-5 py-4 border-b border-[#1E3A8A] flex items-center justify-between gap-4">
+                <div>
+                    <h3 id="fullMapModalTitle" class="text-base font-bold text-white">Full View Peta Pengiriman</h3>
+                    <p class="text-xs text-[#38BDF8]">Visualisasi rute maritim, titik transit, dan status keterlambatan global</p>
+                </div>
+                <button type="button" onclick="closeFullMapModal()" aria-label="Tutup peta"
+                        class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-[#1E3A8A]/60 focus:outline-none focus:ring-2 focus:ring-[#38BDF8] transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-4 bg-white">
+                <div id="fullDashboardMap" class="w-full h-[65vh] min-h-[380px] rounded-xl border border-slate-200 overflow-hidden"></div>
+            </div>
+
+            <div class="px-5 py-3 bg-[#0F274D] border-t border-[#1E3A8A] flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200">
+                    <span>&#x1F535; Pelabuhan Asal / Maritime Lane</span>
+                    <span>&#x1F7E2; Tujuan / Delivered</span>
+                    <span>&#x1F7E0; Jalur Transit / Darat</span>
+                    <span>&#x1F534; Delay / Exception Flagged</span>
+                </div>
+                <button type="button" onclick="closeFullMapModal()"
+                        class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition focus:outline-none focus:ring-2 focus:ring-[#38BDF8]">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
@@ -416,60 +456,99 @@
         }
     });
 
-    // 3. Mini Map (Leaflet.js)
+    // 3. Mini Map & Full View Modal Map (Leaflet.js)
+    const mapShipments = @json($mapShipments);
+
+    function renderShipmentsOnMap(targetMap, shipments) {
+        const mapBounds = [];
+        shipments.forEach(s => {
+            const points = [];
+            const isDelayed = Boolean(s.is_delayed);
+            const isDelivered = s.status === 'DELIVERED';
+
+            if (s.origin && s.origin.lat && s.origin.lng) {
+                const originPt = [s.origin.lat, s.origin.lng];
+                points.push(originPt);
+                mapBounds.push(originPt);
+                L.marker(originPt, { icon: createCargoDivIcon('origin') })
+                    .addTo(targetMap)
+                    .bindPopup(`<strong>Origin: ${s.origin.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
+            }
+            if (s.current && s.current.lat && s.current.lng) {
+                const curPt = [s.current.lat, s.current.lng];
+                points.push(curPt);
+                mapBounds.push(curPt);
+                const curVariant = isDelayed ? 'delayed' : (isDelivered ? 'destination' : 'maritime');
+                L.marker(curPt, { icon: createCargoDivIcon(curVariant) })
+                    .addTo(targetMap)
+                    .bindPopup(
+                        `<strong>${s.shipment_number}</strong><br>Carrier: ${s.carrier}<br>Status: ${s.status}<br><a href="${s.url}" style="color:#2563eb;">Detail &rarr;</a>`
+                    );
+            }
+            if (s.destination && s.destination.lat && s.destination.lng) {
+                const destPt = [s.destination.lat, s.destination.lng];
+                points.push(destPt);
+                mapBounds.push(destPt);
+                L.marker(destPt, { icon: createCargoDivIcon('destination') })
+                    .addTo(targetMap)
+                    .bindPopup(`<strong>Destination: ${s.destination.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
+            }
+            if (points.length >= 2) {
+                const lineOpts = isDelayed
+                    ? { color: '#DC2626', weight: 3, dashArray: '8, 6', opacity: 0.9 }
+                    : (isDelivered
+                        ? { color: '#16A34A', weight: 3, opacity: 0.9 }
+                        : { color: '#2563EB', weight: 3, opacity: 0.85 });
+                L.polyline(points, lineOpts).addTo(targetMap);
+            }
+        });
+        return mapBounds;
+    }
+
     const map = L.map('dashboardMap').setView([10, 80], 2);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
-    const mapShipments = @json($mapShipments);
-    const bounds = [];
-
-    mapShipments.forEach(s => {
-        const points = [];
-        const isDelayed = Boolean(s.is_delayed);
-        const isDelivered = s.status === 'DELIVERED';
-
-        if (s.origin && s.origin.lat && s.origin.lng) {
-            const originPt = [s.origin.lat, s.origin.lng];
-            points.push(originPt);
-            bounds.push(originPt);
-            L.marker(originPt, { icon: createCargoDivIcon('origin') })
-                .addTo(map)
-                .bindPopup(`<strong>Origin: ${s.origin.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
-        }
-        if (s.current && s.current.lat && s.current.lng) {
-            const curPt = [s.current.lat, s.current.lng];
-            points.push(curPt);
-            bounds.push(curPt);
-            const curVariant = isDelayed ? 'delayed' : (isDelivered ? 'destination' : 'maritime');
-            L.marker(curPt, { icon: createCargoDivIcon(curVariant) })
-                .addTo(map)
-                .bindPopup(
-                    `<strong>${s.shipment_number}</strong><br>Carrier: ${s.carrier}<br>Status: ${s.status}<br><a href="${s.url}" style="color:#2563eb;">Detail &rarr;</a>`
-                );
-        }
-        if (s.destination && s.destination.lat && s.destination.lng) {
-            const destPt = [s.destination.lat, s.destination.lng];
-            points.push(destPt);
-            bounds.push(destPt);
-            L.marker(destPt, { icon: createCargoDivIcon('destination') })
-                .addTo(map)
-                .bindPopup(`<strong>Destination: ${s.destination.name ?? s.shipment_number}</strong><br>${s.shipment_number}`);
-        }
-        if (points.length >= 2) {
-            const lineOpts = isDelayed
-                ? { color: '#DC2626', weight: 3, dashArray: '8, 6', opacity: 0.9 }
-                : (isDelivered
-                    ? { color: '#16A34A', weight: 3, opacity: 0.9 }
-                    : { color: '#2563EB', weight: 3, opacity: 0.85 });
-            L.polyline(points, lineOpts).addTo(map);
-        }
-    });
-
+    const bounds = renderShipmentsOnMap(map, mapShipments);
     if (bounds.length > 0) {
         map.fitBounds(bounds, { padding: [25, 25], maxZoom: 5 });
     }
+
+    let fullMap = null;
+    let fullMapBounds = [];
+
+    function openFullMapModal() {
+        const modal = document.getElementById('fullMapModal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+
+        if (!fullMap) {
+            fullMap = L.map('fullDashboardMap').setView([10, 80], 2);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(fullMap);
+            fullMapBounds = renderShipmentsOnMap(fullMap, mapShipments);
+        }
+
+        setTimeout(() => {
+            fullMap.invalidateSize();
+            if (fullMapBounds.length > 0) {
+                fullMap.fitBounds(fullMapBounds, { padding: [35, 35], maxZoom: 6 });
+            }
+        }, 150);
+    }
+
+    function closeFullMapModal() {
+        const modal = document.getElementById('fullMapModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeFullMapModal();
+        }
+    });
 </script>
 @endpush
 
