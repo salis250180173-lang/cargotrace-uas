@@ -29,6 +29,12 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'role' => User::ROLE_CUSTOMER,
             ],
+            [
+                'name' => 'Customer Two CargoTrace',
+                'email' => 'customer2@cargotrace.test',
+                'password' => Hash::make('password'),
+                'role' => User::ROLE_CUSTOMER,
+            ],
         ];
 
         foreach ($users as $user) {
