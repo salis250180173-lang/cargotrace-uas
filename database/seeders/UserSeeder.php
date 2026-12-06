@@ -14,25 +14,25 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Admin CargoTrace',
                 'email' => 'admin@cargotrace.test',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('CargoTrace2026!'),
                 'role' => User::ROLE_ADMIN,
             ],
             [
-                'name' => 'Operator CargoTrace',
+                'name' => 'Operator Logistik',
                 'email' => 'operator@cargotrace.test',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('CargoTrace2026!'),
                 'role' => User::ROLE_OPERATOR,
             ],
             [
-                'name' => 'Customer CargoTrace',
-                'email' => 'customer@cargotrace.test',
-                'password' => Hash::make('password'),
+                'name' => 'Salis Safira Ramadhona',
+                'email' => 'salis.customer@cargotrace.test',
+                'password' => Hash::make('CargoTrace2026!'),
                 'role' => User::ROLE_CUSTOMER,
             ],
             [
-                'name' => 'Customer Two CargoTrace',
-                'email' => 'customer2@cargotrace.test',
-                'password' => Hash::make('password'),
+                'name' => 'PT Samudra Nusantara',
+                'email' => 'client2@cargotrace.test',
+                'password' => Hash::make('CargoTrace2026!'),
                 'role' => User::ROLE_CUSTOMER,
             ],
         ];
@@ -45,4 +45,3 @@ class UserSeeder extends Seeder
         }
     }
 }
-

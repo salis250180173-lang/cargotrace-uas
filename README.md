@@ -7,7 +7,7 @@ Global freight and logistics operations often suffer from fragmented carrier upd
 **CargoTrace** is a full-stack Laravel 13 web and REST API platform built to solve this problem by providing end-to-end global shipment visibility, interactive route mapping, deterministic ETA/delay evaluation, exception workflow management, and strict multi-role access control. It follows a clean **Service Layer architecture**, separating business rules from thin Web/API Controllers and enforcing server-side authorization via Policies and Middleware.
 
 - **Live Demo (Railway)**: [https://web-production-005737b3.up.railway.app](https://web-production-005737b3.up.railway.app)
-- **Demo Credentials**: `admin@cargotrace.test`, `operator@cargotrace.test`, `customer@cargotrace.test` (password: `password`) — see [Demo Accounts](#demo-accounts) below.
+- **Demo Credentials**: `admin@cargotrace.test`, `operator@cargotrace.test`, `salis.customer@cargotrace.test`, `client2@cargotrace.test` (password: `CargoTrace2026!`) — see [Demo Accounts](#demo-accounts) below.
 
 ---
 
@@ -390,13 +390,14 @@ Immutable system activity trail (`App\Models\AuditLog`, `UPDATED_AT = null`).
 
 ## Demo Accounts
 
-All seeded demo accounts use the password: `password`
+All seeded demo accounts use the password: `CargoTrace2026!`
 
-| Role | Email | Access Scope |
-| :--- | :--- | :--- |
-| **Admin** | `admin@cargotrace.test` | Full system access, Carriers, Locations, Users, Audit Logs |
-| **Operator** | `operator@cargotrace.test` | Create/update shipments, append tracking events, manage exceptions |
-| **Customer** | `customer@cargotrace.test` | View own shipments, route maps, timelines, and notifications |
+| Role | Name | Email | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `Admin CargoTrace` | `admin@cargotrace.test` | Full system access, Carriers, Locations, Users, Audit Logs |
+| **Operator** | `Operator Logistik` | `operator@cargotrace.test` | Create/update shipments, append tracking events, manage exceptions |
+| **Customer 1** | `Salis Safira Ramadhona` | `salis.customer@cargotrace.test` | View own shipments (`CT-2026-001` – `003`), route maps, timelines, and notifications |
+| **Customer 2** | `PT Samudra Nusantara` | `client2@cargotrace.test` | View own shipments (`CT-2026-004` – `006`), route maps, timelines, and notifications |
 
 ---
 

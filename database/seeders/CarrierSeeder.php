@@ -11,24 +11,24 @@ class CarrierSeeder extends Seeder
     {
         $carriers = [
             [
-                'name' => 'FastShip',
-                'code' => 'FSH',
-                'contact_email' => 'ops@fastship.com',
-                'contact_phone' => '+1-800-555-0101',
+                'name' => 'Meratus Line',
+                'code' => 'MRT',
+                'contact_email' => 'ops@meratusline.com',
+                'contact_phone' => '+62-31-329-1888',
                 'is_active' => true,
             ],
             [
-                'name' => 'CargoPro',
-                'code' => 'CGP',
-                'contact_email' => 'support@cargopro.com',
-                'contact_phone' => '+1-800-555-0202',
+                'name' => 'Samudera Indonesia',
+                'code' => 'SMI',
+                'contact_email' => 'support@samudera.id',
+                'contact_phone' => '+62-21-2567-6999',
                 'is_active' => true,
             ],
             [
-                'name' => 'Logistics Partners',
-                'code' => 'LGP',
-                'contact_email' => 'dispatch@logisticspartners.com',
-                'contact_phone' => '+65-6555-0303',
+                'name' => 'Maersk Line',
+                'code' => 'MSK',
+                'contact_email' => 'dispatch@maersk.com',
+                'contact_phone' => '+65-6323-8323',
                 'is_active' => true,
             ],
         ];
@@ -41,4 +41,3 @@ class CarrierSeeder extends Seeder
         }
     }
 }
-
