@@ -102,6 +102,7 @@ class DashboardController extends Controller
                     'status' => $s->current_status,
                     'is_delayed' => $s->is_delayed,
                     'carrier' => $s->carrier?->name,
+                    'carrier_category' => $s->carrier?->category ?? 'maritime',
                     'origin' => $s->originLocation ? [
                         'name' => $s->originLocation->name,
                         'lat' => (float) $s->originLocation->latitude,

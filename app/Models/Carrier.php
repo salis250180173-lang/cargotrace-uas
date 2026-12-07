@@ -19,6 +19,29 @@ class Carrier extends Model
         ];
     }
 
+    // ── Helpers ──────────────────────────────────────────────
+    public function getCategoryAttribute(): string
+    {
+        $sessionCategory = session('carrier_categories.' . $this->code);
+        if (in_array($sessionCategory, ['maritime', 'land'], true)) {
+            return $sessionCategory;
+        }
+
+        $landCodes = ['JNE', 'POS', 'LLM', 'TKI', 'SCT'];
+        if (in_array(strtoupper((string) $this->code), $landCodes, true)) {
+            return 'land';
+        }
+
+        $lowerName = strtolower((string) $this->name);
+        foreach (['cargo', 'pos ', 'fleet', 'express', 'truck', 'land', 'kurir', 'darat'] as $kw) {
+            if (str_contains($lowerName, $kw)) {
+                return 'land';
+            }
+        }
+
+        return 'maritime';
+    }
+
     // ── Relationships ────────────────────────────────────────
     public function shipments(): HasMany
     {

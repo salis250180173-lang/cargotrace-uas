@@ -7,10 +7,10 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Daftar Users</h2>
-                <p class="text-xs text-slate-500">Kelola akun Admin, Operator, dan Customer</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="users.heading">Users Directory</h2>
+                <p class="text-xs text-slate-500" data-i18n="users.sub">Manage Admin, Operator, and Customer accounts</p>
             </div>
-            <a href="{{ route('admin.users.create') }}" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+            <a href="{{ route('admin.users.create') }}" data-i18n="users.add_btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
                 + Add User
             </a>
         </div>
@@ -19,10 +19,10 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Name</th>
-                        <th class="px-5 py-3">Email</th>
-                        <th class="px-5 py-3">Role</th>
-                        <th class="px-5 py-3 text-right">Actions</th>
+                        <th class="px-5 py-3" data-i18n="tbl.name">Name</th>
+                        <th class="px-5 py-3" data-i18n="tbl.email">Email</th>
+                        <th class="px-5 py-3" data-i18n="tbl.role">Role</th>
+                        <th class="px-5 py-3 text-right" data-i18n="tbl.actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

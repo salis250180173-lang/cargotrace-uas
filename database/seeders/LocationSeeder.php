@@ -10,6 +10,7 @@ class LocationSeeder extends Seeder
     public function run(): void
     {
         $locations = [
+            // Maritime Ports
             [
                 'name' => 'Belawan Medan',
                 'country' => 'Indonesia',
@@ -51,6 +52,35 @@ class LocationSeeder extends Seeder
                 'location_code' => 'MYPKG',
                 'latitude' => 3.0000000,
                 'longitude' => 101.4000000,
+            ],
+            // Inland / Land Logistics Hubs
+            [
+                'name' => 'Medan Inland Depot',
+                'country' => 'Indonesia',
+                'location_code' => 'IDMDN',
+                'latitude' => 3.5952000,
+                'longitude' => 98.6722000,
+            ],
+            [
+                'name' => 'Cikarang Dry Port',
+                'country' => 'Indonesia',
+                'location_code' => 'IDCKR',
+                'latitude' => -6.2836000,
+                'longitude' => 107.1492000,
+            ],
+            [
+                'name' => 'Bandung Logistics Hub',
+                'country' => 'Indonesia',
+                'location_code' => 'IDBDO',
+                'latitude' => -6.9175000,
+                'longitude' => 107.6191000,
+            ],
+            [
+                'name' => 'Surabaya Inland Terminal',
+                'country' => 'Indonesia',
+                'location_code' => 'IDSBY',
+                'latitude' => -7.2575000,
+                'longitude' => 112.7521000,
             ],
         ];
 

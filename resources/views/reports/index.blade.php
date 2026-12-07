@@ -10,10 +10,10 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
             </svg>
-            <span>Print / Export PDF</span>
+            <span data-i18n="reports.print_pdf">Print / Export PDF</span>
         </button>
 
-        <a href="{{ route('shipments.export.csv') }}"
+        <a href="{{ route('shipments.export.csv') }}" data-i18n="reports.export_csv"
            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shadow-sm transition">
             Export Full Shipments CSV
         </a>
@@ -21,19 +21,19 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200/80 p-5">
-            <p class="text-xs text-slate-500 font-medium">Total Shipments</p>
+            <p class="text-xs text-slate-500 font-medium" data-i18n="card.total_shipments">Total Shipments</p>
             <p class="text-2xl font-bold text-slate-800 mt-1">{{ number_format($totalShipments) }}</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200/80 p-5">
-            <p class="text-xs text-slate-500 font-medium">Delivered</p>
+            <p class="text-xs text-slate-500 font-medium" data-i18n="card.delivered">Delivered</p>
             <p class="text-2xl font-bold text-emerald-600 mt-1">{{ number_format($deliveredCount) }}</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200/80 p-5">
-            <p class="text-xs text-slate-500 font-medium">Delayed Shipments</p>
+            <p class="text-xs text-slate-500 font-medium" data-i18n="reports.delayed_shipments">Delayed Shipments</p>
             <p class="text-2xl font-bold text-rose-600 mt-1">{{ number_format($delayedCount) }}</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200/80 p-5">
-            <p class="text-xs text-slate-500 font-medium">On-Time Performance</p>
+            <p class="text-xs text-slate-500 font-medium" data-i18n="reports.on_time_perf">On-Time Performance</p>
             <p class="text-2xl font-bold text-blue-600 mt-1">{{ $onTimeRate }}%</p>
         </div>
     </div>
@@ -42,16 +42,16 @@
         {{-- Carrier Performance Table --}}
         <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100">
-                <h2 class="font-bold text-slate-800 text-base">Carrier Performance</h2>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="reports.carrier_perf">Carrier Performance</h2>
             </div>
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Carrier</th>
-                        <th class="px-5 py-3">Total</th>
-                        <th class="px-5 py-3">Delivered</th>
-                        <th class="px-5 py-3">Delayed</th>
-                        <th class="px-5 py-3">Delay Rate</th>
+                        <th class="px-5 py-3" data-i18n="tbl.carrier">Carrier</th>
+                        <th class="px-5 py-3" data-i18n="lbl.total">Total</th>
+                        <th class="px-5 py-3" data-i18n="card.delivered">Delivered</th>
+                        <th class="px-5 py-3" data-i18n="card.delayed">Delayed</th>
+                        <th class="px-5 py-3" data-i18n="reports.delay_rate">Delay Rate</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

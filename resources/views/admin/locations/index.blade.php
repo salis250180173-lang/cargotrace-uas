@@ -7,10 +7,10 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Daftar Pelabuhan & Kota Global</h2>
-                <p class="text-xs text-slate-500">Kelola lokasi origin dan destination</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="locations.heading">Global Ports &amp; Logistics Hubs</h2>
+                <p class="text-xs text-slate-500" data-i18n="locations.sub">Manage origin, destination, and inland transit hubs</p>
             </div>
-            <a href="{{ route('admin.locations.create') }}" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+            <a href="{{ route('admin.locations.create') }}" data-i18n="locations.add_btn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
                 + Add Location
             </a>
         </div>
@@ -19,11 +19,11 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Code</th>
-                        <th class="px-5 py-3">Name</th>
-                        <th class="px-5 py-3">Country</th>
-                        <th class="px-5 py-3">Coordinates</th>
-                        <th class="px-5 py-3 text-right">Actions</th>
+                        <th class="px-5 py-3" data-i18n="tbl.code">Code</th>
+                        <th class="px-5 py-3" data-i18n="tbl.name">Name</th>
+                        <th class="px-5 py-3" data-i18n="tbl.country">Country</th>
+                        <th class="px-5 py-3" data-i18n="tbl.coordinates">Coordinates</th>
+                        <th class="px-5 py-3 text-right" data-i18n="tbl.actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

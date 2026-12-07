@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AuditLog;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Notification;
@@ -214,6 +215,181 @@ class ShipmentDemoSeeder extends Seeder
                 ],
                 'exceptions' => [],
             ],
+            // Land & Multimodal Transit Shipments (CT-2026-007 .. CT-2026-012)
+            [
+                'shipment_number' => 'CT-2026-007',
+                'customer_id' => $customer1->id,
+                'carrier_code' => 'JNE',
+                'origin_code' => 'IDMDN',
+                'destination_code' => 'IDBLW',
+                'cargo_type' => 'Agro-Industrial Goods (Inland)',
+                'weight' => 3200.00,
+                'volume' => 14.00,
+                'shipping_cost' => 650.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->subDays(1),
+                'expected_arrival' => $now->copy()->addHours(10),
+                'estimated_arrival' => $now->copy()->addHours(10),
+                'current_status' => 'IN_TRANSIT',
+                'is_delayed' => false,
+                'delay_hours' => 0.00,
+                'delay_severity' => 'NONE',
+                'items' => [
+                    ['item_name' => 'Processed Rubber Bales', 'quantity' => 32, 'unit_weight' => 100.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Medan Inland Depot', 'lat' => 3.5952000, 'lng' => 98.6722000, 'description' => 'Inland trucking order created.', 'offset_hours' => -24],
+                    ['status' => 'BOOKED', 'location_name' => 'Medan Inland Depot', 'lat' => 3.5952000, 'lng' => 98.6722000, 'description' => 'JNE Cargo truck fleet assigned.', 'offset_hours' => -20],
+                    ['status' => 'PICKED_UP', 'location_name' => 'Medan Ring Road Toll Gate', 'lat' => 3.6350000, 'lng' => 98.6780000, 'description' => 'Cargo loaded onto container truck.', 'offset_hours' => -14],
+                    ['status' => 'IN_TRANSIT', 'location_name' => 'Belawan Highway Corridor', 'lat' => 3.7150000, 'lng' => 98.6820000, 'description' => 'Inland transit heading to Belawan Port.', 'offset_hours' => -4],
+                ],
+                'exceptions' => [],
+            ],
+            [
+                'shipment_number' => 'CT-2026-008',
+                'customer_id' => $customer1->id,
+                'carrier_code' => 'POS',
+                'origin_code' => 'IDCKR',
+                'destination_code' => 'IDBDO',
+                'cargo_type' => 'Pharmaceuticals & Retail',
+                'weight' => 2400.00,
+                'volume' => 11.50,
+                'shipping_cost' => 480.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->subDays(1),
+                'expected_arrival' => $now->copy()->addHours(18),
+                'estimated_arrival' => $now->copy()->addHours(21),
+                'current_status' => 'IN_TRANSIT',
+                'is_delayed' => false,
+                'delay_hours' => 3.00,
+                'delay_severity' => 'LOW',
+                'items' => [
+                    ['item_name' => 'Temperature-Controlled Pharma Boxes', 'quantity' => 24, 'unit_weight' => 100.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Cikarang Dry Port', 'lat' => -6.2836000, 'lng' => 107.1492000, 'description' => 'Dry port dispatch registered.', 'offset_hours' => -22],
+                    ['status' => 'BOOKED', 'location_name' => 'Cikarang Dry Port', 'lat' => -6.2836000, 'lng' => 107.1492000, 'description' => 'Pos Logistik Indonesia van assigned.', 'offset_hours' => -18],
+                    ['status' => 'PICKED_UP', 'location_name' => 'Karawang Timur Hub', 'lat' => -6.3450000, 'lng' => 107.3200000, 'description' => 'Departed Cikarang Dry Port.', 'offset_hours' => -12],
+                    ['status' => 'IN_TRANSIT', 'location_name' => 'Cipularang Toll KM 88', 'lat' => -6.6200000, 'lng' => 107.4400000, 'description' => 'Minor highway traffic delay (+3h) en route to Bandung.', 'offset_hours' => -3],
+                ],
+                'exceptions' => [],
+            ],
+            [
+                'shipment_number' => 'CT-2026-009',
+                'customer_id' => $customer1->id,
+                'carrier_code' => 'LLM',
+                'origin_code' => 'IDBDO',
+                'destination_code' => 'IDJKT',
+                'cargo_type' => 'E-Commerce Fulfillment Parcels',
+                'weight' => 1850.00,
+                'volume' => 9.00,
+                'shipping_cost' => 390.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->subDays(3),
+                'expected_arrival' => $now->copy()->subDays(1),
+                'estimated_arrival' => $now->copy()->subDays(1),
+                'current_status' => 'DELIVERED',
+                'is_delayed' => false,
+                'delay_hours' => 0.00,
+                'delay_severity' => 'NONE',
+                'items' => [
+                    ['item_name' => 'Sorted E-Commerce Crates', 'quantity' => 37, 'unit_weight' => 50.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Bandung Logistics Hub', 'lat' => -6.9175000, 'lng' => 107.6191000, 'description' => 'Land express order created.', 'offset_hours' => -72],
+                    ['status' => 'BOOKED', 'location_name' => 'Bandung Logistics Hub', 'lat' => -6.9175000, 'lng' => 107.6191000, 'description' => 'Lalamove Fleet box truck confirmed.', 'offset_hours' => -66],
+                    ['status' => 'PICKED_UP', 'location_name' => 'Pasteur Toll Gate', 'lat' => -6.8930000, 'lng' => 107.5840000, 'description' => 'Fleet departed Bandung.', 'offset_hours' => -56],
+                    ['status' => 'IN_TRANSIT', 'location_name' => 'Bekasi Rest Area KM 19', 'lat' => -6.2650000, 'lng' => 107.0400000, 'description' => 'On schedule approaching Jakarta.', 'offset_hours' => -36],
+                    ['status' => 'DELIVERED', 'location_name' => 'Tanjung Priok Jakarta', 'lat' => -6.1017270, 'lng' => 106.8687360, 'description' => 'Delivered to port consolidation warehouse.', 'offset_hours' => -24],
+                ],
+                'exceptions' => [],
+            ],
+            [
+                'shipment_number' => 'CT-2026-010',
+                'customer_id' => $customer2->id,
+                'carrier_code' => 'JNE',
+                'origin_code' => 'IDCKR',
+                'destination_code' => 'IDSBY',
+                'cargo_type' => 'Heavy Industrial Spare Parts',
+                'weight' => 7600.00,
+                'volume' => 28.00,
+                'shipping_cost' => 1850.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->subDays(2),
+                'expected_arrival' => $now->copy()->addHours(12),
+                'estimated_arrival' => $now->copy()->addDays(1)->addHours(2),
+                'current_status' => 'IN_TRANSIT',
+                'is_delayed' => true,
+                'delay_hours' => 14.00,
+                'delay_severity' => 'MEDIUM',
+                'items' => [
+                    ['item_name' => 'Steel Conveyor Rollers', 'quantity' => 40, 'unit_weight' => 190.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Cikarang Dry Port', 'lat' => -6.2836000, 'lng' => 107.1492000, 'description' => 'Trans-Java trucking initialized.', 'offset_hours' => -48],
+                    ['status' => 'BOOKED', 'location_name' => 'Cikarang Dry Port', 'lat' => -6.2836000, 'lng' => 107.1492000, 'description' => 'JNE Cargo heavy-duty trailer booked.', 'offset_hours' => -42],
+                    ['status' => 'PICKED_UP', 'location_name' => 'Cikampek Junction', 'lat' => -6.4150000, 'lng' => 107.4550000, 'description' => 'Truck departed West Java corridor.', 'offset_hours' => -32],
+                    ['status' => 'IN_TRANSIT', 'location_name' => 'Semarang Toll Transit Hub', 'lat' => -6.9932000, 'lng' => 110.4203000, 'description' => 'Delayed +14h due to Pantura bridge maintenance.', 'offset_hours' => -8],
+                ],
+                'exceptions' => [
+                    ['exception_type' => 'MISROUTED', 'severity' => 'MEDIUM', 'status' => 'INVESTIGATING', 'notes' => 'Rerouted via southern toll segment due to bridge maintenance.', 'detected_offset' => -8, 'resolved_offset' => null],
+                ],
+            ],
+            [
+                'shipment_number' => 'CT-2026-011',
+                'customer_id' => $customer2->id,
+                'carrier_code' => 'POS',
+                'origin_code' => 'IDSBY',
+                'destination_code' => 'IDSUB',
+                'cargo_type' => 'Consumer Electronics',
+                'weight' => 2900.00,
+                'volume' => 12.00,
+                'shipping_cost' => 310.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->subHours(8),
+                'expected_arrival' => $now->copy()->addHours(16),
+                'estimated_arrival' => $now->copy()->addHours(16),
+                'current_status' => 'PICKED_UP',
+                'is_delayed' => false,
+                'delay_hours' => 0.00,
+                'delay_severity' => 'NONE',
+                'items' => [
+                    ['item_name' => 'Smart Home Appliances', 'quantity' => 29, 'unit_weight' => 100.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Surabaya Inland Terminal', 'lat' => -7.2575000, 'lng' => 112.7521000, 'description' => 'Last-mile port shuttle created.', 'offset_hours' => -14],
+                    ['status' => 'BOOKED', 'location_name' => 'Surabaya Inland Terminal', 'lat' => -7.2575000, 'lng' => 112.7521000, 'description' => 'Pos Logistik Indonesia assigned.', 'offset_hours' => -10],
+                    ['status' => 'PICKED_UP', 'location_name' => 'Dupak Ring Road Checkpoint', 'lat' => -7.2300000, 'lng' => 112.7410000, 'description' => 'Picked up and heading to Tanjung Perak.', 'offset_hours' => -4],
+                ],
+                'exceptions' => [],
+            ],
+            [
+                'shipment_number' => 'CT-2026-012',
+                'customer_id' => $customer2->id,
+                'carrier_code' => 'LLM',
+                'origin_code' => 'IDMDN',
+                'destination_code' => 'IDCKR',
+                'cargo_type' => 'Multimodal FMCG Distribution',
+                'weight' => 5100.00,
+                'volume' => 24.00,
+                'shipping_cost' => 1420.00,
+                'currency_code' => 'IDR',
+                'expected_departure' => $now->copy()->addHours(6),
+                'expected_arrival' => $now->copy()->addDays(5),
+                'estimated_arrival' => $now->copy()->addDays(5),
+                'current_status' => 'BOOKED',
+                'is_delayed' => false,
+                'delay_hours' => 0.00,
+                'delay_severity' => 'NONE',
+                'items' => [
+                    ['item_name' => 'Packaged Food & Beverage Cartons', 'quantity' => 102, 'unit_weight' => 50.00],
+                ],
+                'events' => [
+                    ['status' => 'CREATED', 'location_name' => 'Medan Inland Depot', 'lat' => 3.5952000, 'lng' => 98.6722000, 'description' => 'Multimodal order registered.', 'offset_hours' => -12],
+                    ['status' => 'BOOKED', 'location_name' => 'Medan Inland Depot', 'lat' => 3.5952000, 'lng' => 98.6722000, 'description' => 'Lalamove Fleet multimodal slot booked.', 'offset_hours' => -4],
+                ],
+                'exceptions' => [],
+            ],
         ];
 
         foreach ($shipmentsData as $data) {
@@ -296,7 +472,7 @@ class ShipmentDemoSeeder extends Seeder
 
         // Seed Idempotent In-App Notifications
         $seededShipments = Shipment::whereIn('shipment_number', [
-            'CT-2026-001', 'CT-2026-002', 'CT-2026-003', 'CT-2026-004', 'CT-2026-005',
+            'CT-2026-001', 'CT-2026-002', 'CT-2026-003', 'CT-2026-004', 'CT-2026-005', 'CT-2026-010',
         ])->get()->keyBy('shipment_number');
 
         $notificationsData = [
@@ -372,6 +548,102 @@ class ShipmentDemoSeeder extends Seeder
                 [
                     'message' => $notif['message'],
                     'is_read' => $notif['is_read'],
+                ]
+            );
+        }
+
+        // Seed 10 Idempotent System Audit Logs
+        $ct1 = $seededShipments->get('CT-2026-001');
+        $ct2 = $seededShipments->get('CT-2026-002');
+        $ct3 = $seededShipments->get('CT-2026-003');
+        $ct4 = $seededShipments->get('CT-2026-004');
+        $maersk = $carriers->get('MSK');
+        $jne = $carriers->get('JNE');
+        $cikarang = $locations->get('IDCKR');
+
+        $auditLogsData = [
+            [
+                'user_id' => $admin?->id,
+                'action' => 'USER_LOGIN',
+                'entity_type' => 'User',
+                'entity_id' => $admin?->id ?? 1,
+                'details' => ['email' => 'admin@cargotrace.test', 'role' => 'admin', 'ip' => '127.0.0.1'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'SHIPMENT_CREATED',
+                'entity_type' => 'Shipment',
+                'entity_id' => $ct1?->id ?? 1,
+                'details' => ['shipment_number' => 'CT-2026-001', 'carrier' => 'Meratus Line', 'origin' => 'IDBLW', 'destination' => 'SGSIN'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'SHIPMENT_STATUS_UPDATED',
+                'entity_type' => 'Shipment',
+                'entity_id' => $ct1?->id ?? 1,
+                'details' => ['shipment_number' => 'CT-2026-001', 'from' => 'IN_TRANSIT', 'to' => 'DELIVERED'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'TRACKING_EVENT_RECORDED',
+                'entity_type' => 'TrackingEvent',
+                'entity_id' => $ct2?->id ?? 2,
+                'details' => ['shipment_number' => 'CT-2026-002', 'status' => 'IN_TRANSIT', 'location' => 'Java Sea Maritime Lane'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'EXCEPTION_REPORTED',
+                'entity_type' => 'ShipmentException',
+                'entity_id' => $ct2?->id ?? 2,
+                'details' => ['shipment_number' => 'CT-2026-002', 'exception_type' => 'WEATHER_DELAY', 'severity' => 'LOW'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'EXCEPTION_INVESTIGATING',
+                'entity_type' => 'ShipmentException',
+                'entity_id' => $ct3?->id ?? 3,
+                'details' => ['shipment_number' => 'CT-2026-003', 'exception_type' => 'PORT_CONGESTION', 'status' => 'INVESTIGATING'],
+            ],
+            [
+                'user_id' => $operator?->id,
+                'action' => 'EXCEPTION_RESOLVED',
+                'entity_type' => 'ShipmentException',
+                'entity_id' => $ct4?->id ?? 4,
+                'details' => ['shipment_number' => 'CT-2026-004', 'exception_type' => 'CUSTOMS_HOLD', 'status' => 'RESOLVED'],
+            ],
+            [
+                'user_id' => $admin?->id,
+                'action' => 'CARRIER_UPDATED',
+                'entity_type' => 'Carrier',
+                'entity_id' => $maersk?->id ?? 3,
+                'details' => ['carrier_code' => 'MSK', 'name' => 'Maersk Line', 'category' => 'maritime'],
+            ],
+            [
+                'user_id' => $admin?->id,
+                'action' => 'CARRIER_CREATED',
+                'entity_type' => 'Carrier',
+                'entity_id' => $jne?->id ?? 4,
+                'details' => ['carrier_code' => 'JNE', 'name' => 'JNE Cargo', 'category' => 'land'],
+            ],
+            [
+                'user_id' => $admin?->id,
+                'action' => 'LOCATION_CREATED',
+                'entity_type' => 'Location',
+                'entity_id' => $cikarang?->id ?? 8,
+                'details' => ['location_code' => 'IDCKR', 'name' => 'Cikarang Dry Port', 'country' => 'Indonesia'],
+            ],
+        ];
+
+        foreach ($auditLogsData as $log) {
+            AuditLog::firstOrCreate(
+                [
+                    'action' => $log['action'],
+                    'entity_type' => $log['entity_type'],
+                    'entity_id' => $log['entity_id'],
+                ],
+                [
+                    'user_id' => $log['user_id'],
+                    'details' => $log['details'],
                 ]
             );
         }

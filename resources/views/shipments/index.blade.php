@@ -7,8 +7,8 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Daftar Shipments</h2>
-                <p class="text-xs text-slate-500">Kelola dan pantau seluruh pengiriman global</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="shipments.heading">Shipments List</h2>
+                <p class="text-xs text-slate-500" data-i18n="shipments.sub">Manage and monitor all global shipments</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -30,16 +30,16 @@
                         @endforeach
                     </select>
 
-                    <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700">Filter</button>
+                    <button type="submit" data-i18n="btn.filter" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700">Filter</button>
                 </form>
 
-                <a href="{{ route('shipments.export.csv', request()->query()) }}"
+                <a href="{{ route('shipments.export.csv', request()->query()) }}" data-i18n="btn.export_csv"
                    class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
                     Export CSV
                 </a>
 
                 @if(auth()->user()->hasRole(['admin', 'operator']))
-                    <a href="{{ route('shipments.create') }}"
+                    <a href="{{ route('shipments.create') }}" data-i18n="welcome.btn_new_shipment"
                        class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700">
                         + New Shipment
                     </a>

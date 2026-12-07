@@ -16,6 +16,13 @@
             <input type="text" name="code" value="{{ old('code', $carrier->code) }}" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300">
         </div>
         <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="tbl.category">Category</label>
+            <select name="category" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white">
+                <option value="maritime" @selected(old('category', $carrier->category) === 'maritime') data-i18n="carriers.cat_maritime">Kapal / Maritime</option>
+                <option value="land" @selected(old('category', $carrier->category) === 'land') data-i18n="carriers.cat_land">Kurir / Darat</option>
+            </select>
+        </div>
+        <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Email</label>
             <input type="email" name="contact_email" value="{{ old('contact_email', $carrier->contact_email) }}" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300">
         </div>

@@ -7,8 +7,8 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Daftar Exceptions</h2>
-                <p class="text-xs text-slate-500">Alur penanganan: OPEN &rarr; INVESTIGATING &rarr; RESOLVED</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="exceptions.heading">Exceptions List</h2>
+                <p class="text-xs text-slate-500" data-i18n="exceptions.sub">Resolution workflow: OPEN &rarr; INVESTIGATING &rarr; RESOLVED</p>
             </div>
             <form method="GET" action="{{ route('exceptions.index') }}" class="flex flex-wrap items-center gap-2">
                 <select name="status" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
@@ -23,7 +23,7 @@
                         <option value="{{ $sev }}" @selected(request('severity') === $sev)>{{ $sev }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Filter</button>
+                <button type="submit" data-i18n="btn.filter" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Filter</button>
             </form>
         </div>
 
@@ -31,14 +31,14 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Shipment No.</th>
-                        <th class="px-5 py-3">Type</th>
-                        <th class="px-5 py-3">Severity</th>
-                        <th class="px-5 py-3">Status</th>
-                        <th class="px-5 py-3">Detected At</th>
-                        <th class="px-5 py-3">Notes</th>
+                        <th class="px-5 py-3" data-i18n="tbl.shipment_no">Shipment No.</th>
+                        <th class="px-5 py-3" data-i18n="tbl.type">Type</th>
+                        <th class="px-5 py-3" data-i18n="tbl.severity">Severity</th>
+                        <th class="px-5 py-3" data-i18n="tbl.status">Status</th>
+                        <th class="px-5 py-3" data-i18n="tbl.detected_at">Detected At</th>
+                        <th class="px-5 py-3" data-i18n="tbl.notes">Notes</th>
                         @if(auth()->user()->hasRole(['admin', 'operator']))
-                            <th class="px-5 py-3 text-right">Action</th>
+                            <th class="px-5 py-3 text-right" data-i18n="tbl.actions">Action</th>
                         @endif
                     </tr>
                 </thead>

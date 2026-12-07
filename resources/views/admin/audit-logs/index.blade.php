@@ -7,15 +7,15 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Audit Logs</h2>
-                <p class="text-xs text-slate-500">Jejak seluruh perubahan data penting di sistem</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="audit.heading">Audit Logs</h2>
+                <p class="text-xs text-slate-500" data-i18n="audit.sub">Immutable trail of all critical system activities</p>
             </div>
             <form method="GET" action="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-2">
                 <input type="text" name="entity_type" value="{{ request('entity_type') }}" placeholder="Entity (Shipment, User...)"
                        class="px-3 py-1.5 text-xs rounded-lg border border-slate-200">
                 <input type="text" name="action" value="{{ request('action') }}" placeholder="Action (CREATED...)"
                        class="px-3 py-1.5 text-xs rounded-lg border border-slate-200">
-                <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Filter</button>
+                <button type="submit" data-i18n="btn.filter" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Filter</button>
             </form>
         </div>
 
@@ -23,11 +23,11 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Timestamp</th>
-                        <th class="px-5 py-3">User</th>
-                        <th class="px-5 py-3">Action</th>
-                        <th class="px-5 py-3">Entity</th>
-                        <th class="px-5 py-3 text-right">Details</th>
+                        <th class="px-5 py-3" data-i18n="tbl.timestamp">Timestamp</th>
+                        <th class="px-5 py-3" data-i18n="tbl.user">User</th>
+                        <th class="px-5 py-3" data-i18n="tbl.action">Action</th>
+                        <th class="px-5 py-3" data-i18n="tbl.entity">Entity</th>
+                        <th class="px-5 py-3 text-right" data-i18n="tbl.details">Details</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

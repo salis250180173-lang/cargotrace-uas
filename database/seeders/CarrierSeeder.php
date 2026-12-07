@@ -10,6 +10,7 @@ class CarrierSeeder extends Seeder
     public function run(): void
     {
         $carriers = [
+            // Maritime / Sea Carriers
             [
                 'name' => 'Meratus Line',
                 'code' => 'MRT',
@@ -29,6 +30,28 @@ class CarrierSeeder extends Seeder
                 'code' => 'MSK',
                 'contact_email' => 'dispatch@maersk.com',
                 'contact_phone' => '+65-6323-8323',
+                'is_active' => true,
+            ],
+            // Land / Courier Fleet Carriers
+            [
+                'name' => 'JNE Cargo',
+                'code' => 'JNE',
+                'contact_email' => 'cargo@jne.co.id',
+                'contact_phone' => '+62-21-2927-8888',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Pos Logistik Indonesia',
+                'code' => 'POS',
+                'contact_email' => 'dispatch@poslogistik.co.id',
+                'contact_phone' => '+62-21-3450-1234',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Lalamove Fleet',
+                'code' => 'LLM',
+                'contact_email' => 'fleet@lalamove.co.id',
+                'contact_phone' => '+62-21-5088-9900',
                 'is_active' => true,
             ],
         ];

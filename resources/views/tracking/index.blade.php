@@ -7,13 +7,13 @@
     <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-                <h2 class="font-bold text-slate-800 text-base">Tracking Feed</h2>
-                <p class="text-xs text-slate-500">Riwayat seluruh titik pelacakan pengiriman</p>
+                <h2 class="font-bold text-slate-800 text-base" data-i18n="tracking.heading">Tracking Feed</h2>
+                <p class="text-xs text-slate-500" data-i18n="tracking.sub">Chronological history of all shipment checkpoints</p>
             </div>
             <form method="GET" action="{{ route('tracking.index') }}" class="flex items-center gap-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Shipment No / Lokasi..."
                        class="px-3 py-1.5 text-xs rounded-lg border border-slate-200">
-                <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Cari</button>
+                <button type="submit" data-i18n="btn.search" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Search</button>
             </form>
         </div>
 
@@ -21,12 +21,12 @@
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                        <th class="px-5 py-3">Recorded At</th>
-                        <th class="px-5 py-3">Shipment No.</th>
-                        <th class="px-5 py-3">Status</th>
-                        <th class="px-5 py-3">Location</th>
-                        <th class="px-5 py-3">Description</th>
-                        <th class="px-5 py-3">Recorded By</th>
+                        <th class="px-5 py-3" data-i18n="tbl.recorded_at">Recorded At</th>
+                        <th class="px-5 py-3" data-i18n="tbl.shipment_no">Shipment No.</th>
+                        <th class="px-5 py-3" data-i18n="tbl.status">Status</th>
+                        <th class="px-5 py-3" data-i18n="tbl.location">Location</th>
+                        <th class="px-5 py-3" data-i18n="tbl.description">Description</th>
+                        <th class="px-5 py-3" data-i18n="tbl.recorded_by">Recorded By</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

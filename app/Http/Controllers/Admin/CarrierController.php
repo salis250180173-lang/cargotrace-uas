@@ -30,7 +30,11 @@ class CarrierController extends Controller
 
     public function store(StoreCarrierRequest $request): RedirectResponse
     {
-        $this->carrierService->create($request->validated());
+        $carrier = $this->carrierService->create($request->validated());
+
+        if (in_array($request->input('category'), ['maritime', 'land'], true)) {
+            $request->session()->put('carrier_categories.' . $carrier->code, $request->input('category'));
+        }
 
         return redirect()->route('admin.carriers.index')->with('success', 'Carrier berhasil ditambahkan.');
     }
@@ -42,7 +46,11 @@ class CarrierController extends Controller
 
     public function update(UpdateCarrierRequest $request, Carrier $carrier): RedirectResponse
     {
-        $this->carrierService->update($carrier, $request->validated());
+        $updated = $this->carrierService->update($carrier, $request->validated());
+
+        if (in_array($request->input('category'), ['maritime', 'land'], true)) {
+            $request->session()->put('carrier_categories.' . $updated->code, $request->input('category'));
+        }
 
         return redirect()->route('admin.carriers.index')->with('success', 'Carrier berhasil diperbarui.');
     }

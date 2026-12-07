@@ -159,11 +159,11 @@
             <div class="flex items-start justify-between mb-4">
                 <div>
                     <h2 class="font-bold text-slate-800 text-base" data-i18n="card.shipments_by_status">Shipments by Status</h2>
-                    <p class="text-xs text-slate-500">Overview of shipments by status</p>
+                    <p class="text-xs text-slate-500" data-i18n="card.shipments_by_status_sub">Overview of shipments by status</p>
                 </div>
                 <div class="bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1 text-right">
                     <p class="text-sm font-bold text-blue-700 leading-none">{{ number_format($totalShipments) }}</p>
-                    <p class="text-[10px] text-blue-600">Total</p>
+                    <p class="text-[10px] text-blue-600" data-i18n="lbl.total">Total</p>
                 </div>
             </div>
             <div class="relative flex-1 min-h-[210px]">
@@ -175,14 +175,14 @@
         <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
             <div class="mb-4">
                 <h2 class="font-bold text-slate-800 text-base" data-i18n="card.delay_rate_by_carrier">Delay Rate by Carrier</h2>
-                <p class="text-xs text-slate-500">Distribution of delay rates across carriers</p>
+                <p class="text-xs text-slate-500" data-i18n="card.delay_rate_by_carrier_sub">Distribution of delay rates across carriers</p>
             </div>
             <div class="flex flex-col items-center gap-4 flex-1">
                 <div class="relative w-40 h-40 mx-auto shrink-0">
                     <canvas id="carrierDoughnutChart"></canvas>
                     <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                         <span class="text-xl font-bold text-slate-800">{{ $averageDelayRate }}%</span>
-                        <span class="text-[10px] text-slate-500 text-center leading-tight">Average Delay<br>Rate</span>
+                        <span class="text-[10px] text-slate-500 text-center leading-tight" data-i18n="lbl.avg_delay">Average Delay Rate</span>
                     </div>
                 </div>
                 <div class="w-full space-y-2 text-xs pt-2 border-t border-slate-100">
@@ -207,9 +207,9 @@
             <div class="mb-3 flex items-center justify-between">
                 <div>
                     <h2 class="font-bold text-slate-800 text-base" data-i18n="card.shipment_map">Shipment Map</h2>
-                    <p class="text-xs text-slate-500">Real-time shipment routes and locations</p>
+                    <p class="text-xs text-slate-500" data-i18n="card.shipment_map_sub">Real-time shipment routes and locations</p>
                 </div>
-                <button type="button" onclick="openFullMapModal()"
+                <button type="button" onclick="openFullMapModal()" data-i18n="btn.full_view"
                         class="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline focus:outline-none focus:ring-2 focus:ring-[#38BDF8] rounded px-1.5 py-0.5 transition">
                     Full View
                 </button>
@@ -229,7 +229,7 @@
         <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
                 <h2 class="font-bold text-slate-800 text-base" data-i18n="card.recent_shipments">Recent Shipments</h2>
-                <p class="text-xs text-slate-500">Live overview of all shipments</p>
+                <p class="text-xs text-slate-500" data-i18n="card.recent_shipments_sub">Live overview of all shipments</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -258,12 +258,12 @@
                         @endforeach
                     </select>
 
-                    <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+                    <button type="submit" data-i18n="btn.filter" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
                         Filter
                     </button>
 
                     @if(request()->hasAny(['search', 'status', 'carrier_id', 'origin_id', 'destination_id']))
-                        <a href="{{ url()->current() }}" class="px-2.5 py-1.5 text-xs text-slate-500 hover:text-slate-800">Reset</a>
+                        <a href="{{ url()->current() }}" data-i18n="btn.reset" class="px-2.5 py-1.5 text-xs text-slate-500 hover:text-slate-800">Reset</a>
                     @endif
                 </form>
 
@@ -272,11 +272,11 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>
-                    Export CSV
+                    <span data-i18n="btn.export_csv">Export CSV</span>
                 </a>
 
                 @if(auth()->user()->hasRole(['admin', 'operator']))
-                    <a href="{{ route('shipments.create') }}"
+                    <a href="{{ route('shipments.create') }}" data-i18n="welcome.btn_new_shipment"
                        class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm transition">
                         + New Shipment
                     </a>
@@ -289,20 +289,20 @@
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                         <th class="px-5 py-3">
-                            <a href="{{ request()->fullUrlWithQuery(['sort_by' => 'shipment_number', 'sort_dir' => $sortBy === 'shipment_number' && $sortDir === 'asc' ? 'desc' : 'asc']) }}" class="hover:text-slate-800">
+                            <a href="{{ request()->fullUrlWithQuery(['sort_by' => 'shipment_number', 'sort_dir' => $sortBy === 'shipment_number' && $sortDir === 'asc' ? 'desc' : 'asc']) }}" class="hover:text-slate-800" data-i18n="tbl.shipment_no">
                                 Shipment No.
                             </a>
                         </th>
-                        <th class="px-5 py-3">Customer</th>
-                        <th class="px-5 py-3">Carrier</th>
-                        <th class="px-5 py-3">Origin</th>
-                        <th class="px-5 py-3">Destination</th>
+                        <th class="px-5 py-3" data-i18n="tbl.customer">Customer</th>
+                        <th class="px-5 py-3" data-i18n="tbl.carrier">Carrier</th>
+                        <th class="px-5 py-3" data-i18n="tbl.origin">Origin</th>
+                        <th class="px-5 py-3" data-i18n="tbl.destination">Destination</th>
                         <th class="px-5 py-3">
-                            <a href="{{ request()->fullUrlWithQuery(['sort_by' => 'expected_arrival', 'sort_dir' => $sortBy === 'expected_arrival' && $sortDir === 'asc' ? 'desc' : 'asc']) }}" class="hover:text-slate-800">
+                            <a href="{{ request()->fullUrlWithQuery(['sort_by' => 'expected_arrival', 'sort_dir' => $sortBy === 'expected_arrival' && $sortDir === 'asc' ? 'desc' : 'asc']) }}" class="hover:text-slate-800" data-i18n="tbl.eta">
                                 ETA
                             </a>
                         </th>
-                        <th class="px-5 py-3">Status</th>
+                        <th class="px-5 py-3" data-i18n="tbl.status">Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -403,7 +403,7 @@
 <script>
     // 1. Bar Chart: Shipments by Status
     const statusCtx = document.getElementById('statusBarChart').getContext('2d');
-    new Chart(statusCtx, {
+    window.statusBarChart = new Chart(statusCtx, {
         type: 'bar',
         data: {
             labels: @json($statusChartData['labels']),
@@ -465,6 +465,7 @@
             const points = [];
             const isDelayed = Boolean(s.is_delayed);
             const isDelivered = s.status === 'DELIVERED';
+            const isLand = s.carrier_category === 'land';
 
             if (s.origin && s.origin.lat && s.origin.lng) {
                 const originPt = [s.origin.lat, s.origin.lng];
@@ -478,7 +479,7 @@
                 const curPt = [s.current.lat, s.current.lng];
                 points.push(curPt);
                 mapBounds.push(curPt);
-                const curVariant = isDelayed ? 'delayed' : (isDelivered ? 'destination' : 'maritime');
+                const curVariant = isDelayed ? 'delayed' : (isDelivered ? 'destination' : (isLand ? 'transit' : 'maritime'));
                 L.marker(curPt, { icon: createCargoDivIcon(curVariant) })
                     .addTo(targetMap)
                     .bindPopup(
@@ -498,7 +499,9 @@
                     ? { color: '#DC2626', weight: 3, dashArray: '8, 6', opacity: 0.9 }
                     : (isDelivered
                         ? { color: '#16A34A', weight: 3, opacity: 0.9 }
-                        : { color: '#2563EB', weight: 3, opacity: 0.85 });
+                        : (isLand
+                            ? { color: '#F97316', weight: 3, opacity: 0.9 }
+                            : { color: '#2563EB', weight: 3, opacity: 0.85 }));
                 L.polyline(points, lineOpts).addTo(targetMap);
             }
         });
