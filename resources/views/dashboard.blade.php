@@ -87,7 +87,7 @@
     {{-- Row 1: 5 Stat Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {{-- Total Shipments --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#2563EB] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
+        <div class="h-full bg-white rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#2563EB] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#2563EB]/15 to-[#06B6D4]/20 text-[#2563EB] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -100,7 +100,7 @@
         </div>
 
         {{-- In Transit --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 border-t-2 border-t-[#06B6D4] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
+        <div class="h-full bg-white rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#06B6D4] shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-cyan-100 text-[#06B6D4] flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
@@ -113,7 +113,7 @@
         </div>
 
         {{-- Delivered --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
+        <div class="h-full bg-white rounded-xl border border-slate-200/80 border-t-[3px] border-t-emerald-500 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -126,7 +126,7 @@
         </div>
 
         {{-- Delayed --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
+        <div class="h-full bg-white rounded-xl border border-slate-200/80 border-t-[3px] border-t-amber-500 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -139,7 +139,7 @@
         </div>
 
         {{-- Open Exceptions --}}
-        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
+        <div class="h-full bg-white rounded-xl border border-slate-200/80 border-t-[3px] border-t-rose-500 shadow-sm hover:border-[#06B6D4]/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-4 flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -177,21 +177,21 @@
                 <h2 class="font-bold text-slate-800 text-base" data-i18n="card.delay_rate_by_carrier">Delay Rate by Carrier</h2>
                 <p class="text-xs text-slate-500">Distribution of delay rates across carriers</p>
             </div>
-            <div class="flex items-center gap-4 flex-1">
-                <div class="relative w-44 h-44 mx-auto shrink-0">
+            <div class="flex flex-col items-center gap-4 flex-1">
+                <div class="relative w-40 h-40 mx-auto shrink-0">
                     <canvas id="carrierDoughnutChart"></canvas>
                     <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                         <span class="text-xl font-bold text-slate-800">{{ $averageDelayRate }}%</span>
                         <span class="text-[10px] text-slate-500 text-center leading-tight">Average Delay<br>Rate</span>
                     </div>
                 </div>
-                <div class="flex-1 space-y-2 text-xs min-w-0">
+                <div class="w-full space-y-2 text-xs pt-2 border-t border-slate-100">
                     @php $dotColors = ['bg-blue-600', 'bg-amber-500', 'bg-slate-500', 'bg-emerald-500', 'bg-indigo-500']; @endphp
                     @forelse($carrierStats as $idx => $cs)
                         <div class="flex items-center justify-between gap-2">
-                            <span class="flex items-center gap-1.5 truncate text-slate-600">
+                            <span class="flex items-center gap-2 text-slate-700 leading-snug">
                                 <span class="w-2.5 h-2.5 rounded-sm {{ $dotColors[$idx % count($dotColors)] }} shrink-0"></span>
-                                <span class="truncate">{{ $cs['name'] }}</span>
+                                <span>{{ $cs['name'] }}</span>
                             </span>
                             <span class="font-semibold text-slate-800 shrink-0">{{ $cs['rate'] }}%</span>
                         </div>

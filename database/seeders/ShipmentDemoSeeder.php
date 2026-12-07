@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Carrier;
 use App\Models\Location;
+use App\Models\Notification;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
 use App\Models\ShipmentItem;
@@ -16,6 +17,7 @@ class ShipmentDemoSeeder extends Seeder
 {
     public function run(): void
     {
+        $admin = User::where('email', 'admin@cargotrace.test')->first();
         $operator = User::where('email', 'operator@cargotrace.test')->first();
         $customer1 = User::where('email', 'salis.customer@cargotrace.test')->first();
         $customer2 = User::where('email', 'client2@cargotrace.test')->first();
@@ -290,6 +292,88 @@ class ShipmentDemoSeeder extends Seeder
                     ]
                 );
             }
+        }
+
+        // Seed Idempotent In-App Notifications
+        $seededShipments = Shipment::whereIn('shipment_number', [
+            'CT-2026-001', 'CT-2026-002', 'CT-2026-003', 'CT-2026-004', 'CT-2026-005',
+        ])->get()->keyBy('shipment_number');
+
+        $notificationsData = [
+            [
+                'user' => $admin,
+                'shipment' => $seededShipments->get('CT-2026-003'),
+                'title' => 'Port Congestion Alert: CT-2026-003',
+                'message' => 'Shipment CT-2026-003 mengalami antrean sandar (+16h) di pendekatan Singapura.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $admin,
+                'shipment' => $seededShipments->get('CT-2026-004'),
+                'title' => 'Customs Hold Resolved: CT-2026-004',
+                'message' => 'Kendala CUSTOMS_HOLD pada shipment CT-2026-004 telah berstatus RESOLVED.',
+                'is_read' => true,
+            ],
+            [
+                'user' => $operator,
+                'shipment' => $seededShipments->get('CT-2026-002'),
+                'title' => 'WEATHER_DELAY Dilaporkan: CT-2026-002',
+                'message' => 'Cuaca buruk di Selat Karimata memicu peringatan WEATHER_DELAY (+4h) pada CT-2026-002.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $operator,
+                'shipment' => $seededShipments->get('CT-2026-003'),
+                'title' => 'Investigasi PORT_CONGESTION: CT-2026-003',
+                'message' => 'Mohon pantau slot sandar Maersk Line untuk CT-2026-003.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $customer1,
+                'shipment' => $seededShipments->get('CT-2026-001'),
+                'title' => 'Pengiriman CT-2026-001 Telah Tiba (DELIVERED)',
+                'message' => 'Kargo CT-2026-001 dari Belawan Medan telah tiba tepat waktu di Port of Singapore.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $customer1,
+                'shipment' => $seededShipments->get('CT-2026-002'),
+                'title' => 'Peringatan WEATHER_DELAY: CT-2026-002',
+                'message' => 'Estimasi kedatangan CT-2026-002 bergeser +4 jam akibat cuaca di Laut Jawa.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $customer2,
+                'shipment' => $seededShipments->get('CT-2026-004'),
+                'title' => 'Jadwal & Status Keberangkatan CT-2026-004',
+                'message' => 'Shipment CT-2026-004 rute Makassar → Tanjung Priok telah melewati pemeriksaan bea cukai.',
+                'is_read' => false,
+            ],
+            [
+                'user' => $customer2,
+                'shipment' => $seededShipments->get('CT-2026-005'),
+                'title' => 'Booking Dikonfirmasi: CT-2026-005',
+                'message' => 'Slot kontainer Samudera Indonesia untuk CT-2026-005 telah dikonfirmasi sesuai jadwal.',
+                'is_read' => false,
+            ],
+        ];
+
+        foreach ($notificationsData as $notif) {
+            if (! $notif['user']) {
+                continue;
+            }
+
+            Notification::firstOrCreate(
+                [
+                    'user_id' => $notif['user']->id,
+                    'shipment_id' => $notif['shipment']?->id,
+                    'title' => $notif['title'],
+                ],
+                [
+                    'message' => $notif['message'],
+                    'is_read' => $notif['is_read'],
+                ]
+            );
         }
     }
 }

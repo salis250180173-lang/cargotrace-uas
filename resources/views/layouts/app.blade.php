@@ -273,16 +273,16 @@
                         </div>
 
                         <div class="py-1.5">
-                            <a href="{{ $settingsRoute }}"
-                               class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1E3A8A]/50 hover:text-white transition">
+                            <button type="button" onclick="openSettingsModal(event)"
+                                    class="w-full text-left flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1E3A8A]/50 hover:text-white transition">
                                 <svg class="w-4 h-4 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
                                 <span data-i18n="profile.settings">Settings &amp; Organization</span>
-                            </a>
+                            </button>
 
-                            <a href="{{ route('reports.index') }}"
+                            <a href="{{ route('reports.index') }}" onclick="event.stopPropagation()"
                                class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-[#1E3A8A]/50 hover:text-white transition">
                                 <svg class="w-4 h-4 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -333,6 +333,86 @@
     </div>
 </div>
 
+{{-- Settings & Organization Modal (Accessible for all roles) --}}
+@php
+    $modalUser = auth()->user();
+    $modalOrg = session('company_name') ?: 'CargoTrace Global Logistics';
+    $modalPhone = session('phone') ?: '-';
+@endphp
+<div id="settingsOrgModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07142B]/80 backdrop-blur-sm no-print"
+     role="dialog" aria-modal="true" aria-labelledby="settingsOrgModalTitle"
+     onclick="if (event.target === this) closeSettingsModal()">
+    <div class="w-full max-w-lg bg-[#0B1E3D] border border-[#1E3A8A] rounded-2xl shadow-2xl overflow-hidden text-slate-200">
+        <div class="px-5 py-4 border-b border-[#1E3A8A] flex items-center justify-between">
+            <div>
+                <h3 id="settingsOrgModalTitle" class="text-base font-bold text-white" data-i18n="profile.settings">Settings &amp; Organization</h3>
+                <p class="text-xs text-[#38BDF8]">Account profile, organization details &amp; display preferences</p>
+            </div>
+            <button type="button" onclick="closeSettingsModal()" aria-label="Close modal"
+                    class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-[#1E3A8A]/60 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-5 space-y-4 text-xs">
+            <div class="rounded-xl bg-[#0F274D] border border-[#1E3A8A] p-4 space-y-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">Account &amp; Organization</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <p class="text-slate-400">Full Name</p>
+                        <p class="font-semibold text-white mt-0.5">{{ $modalUser->name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400">Email Address</p>
+                        <p class="font-semibold text-white mt-0.5 truncate">{{ $modalUser->email }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400">Organization / Company</p>
+                        <p class="font-semibold text-white mt-0.5">{{ $modalOrg }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400">Role &amp; Contact</p>
+                        <p class="font-semibold text-[#38BDF8] mt-0.5 uppercase">{{ $modalUser->role }} <span class="text-slate-400 font-normal normal-case">({{ $modalPhone }})</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-[#0F274D] border border-[#1E3A8A] p-4 space-y-2.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">Language Preference</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setLanguage('en')" class="px-3 py-2 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] hover:border-[#38BDF8] text-white font-semibold transition">
+                        English (EN)
+                    </button>
+                    <button type="button" onclick="setLanguage('id')" class="px-3 py-2 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] hover:border-[#38BDF8] text-white font-semibold transition">
+                        Indonesia (ID)
+                    </button>
+                    <button type="button" onclick="setLanguage('zh')" class="px-3 py-2 rounded-lg bg-[#0B1E3D] border border-[#1E3A8A] hover:border-[#38BDF8] text-white font-semibold transition">
+                        中文 (ZH)
+                    </button>
+                </div>
+            </div>
+
+            @if($modalUser->isAdmin())
+                <div class="flex items-center justify-between rounded-xl bg-[#2563EB]/15 border border-[#38BDF8]/30 px-4 py-3">
+                    <span class="text-sky-100">Manage system users, carriers &amp; locations</span>
+                    <a href="{{ route('admin.users.index') }}" class="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold transition">
+                        User Management
+                    </a>
+                </div>
+            @endif
+        </div>
+
+        <div class="px-5 py-3 bg-[#0F274D] border-t border-[#1E3A8A] flex justify-end">
+            <button type="button" onclick="closeSettingsModal()"
+                    class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
+
 <script>
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
@@ -340,6 +420,25 @@
         sidebar.classList.toggle('-translate-x-full');
         backdrop.classList.toggle('hidden');
     }
+
+    function openSettingsModal(e) {
+        if (e) e.stopPropagation();
+        const profileDropdown = document.getElementById('profile-dropdown');
+        if (profileDropdown) profileDropdown.classList.add('hidden');
+        const modal = document.getElementById('settingsOrgModal');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+        const modal = document.getElementById('settingsOrgModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeSettingsModal();
+        }
+    });
 
     function toggleDropdown(id) {
         const target = document.getElementById(id);
